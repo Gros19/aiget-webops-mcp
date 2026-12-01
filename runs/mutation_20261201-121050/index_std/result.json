@@ -1,0 +1,111 @@
+{
+  "recipe": "admin_order_lookup_index",
+  "title": "관리자 주문 조회 (위치 지목 대조군)",
+  "recipe_file": "/workspace/demos/aiget-webops-mcp/runs/mutation_20261201-121050/recipe_index_variant.json",
+  "base_url": "http://127.0.0.1:8851",
+  "started_at": "2026-12-01 12:10:54",
+  "total_ms": 6717,
+  "status": "failed",
+  "page": {
+    "url": "http://127.0.0.1:8851/admin/orders?layout=std",
+    "title": "주문 관리 · aiget 데모"
+  },
+  "steps": [
+    {
+      "idx": 1,
+      "action": "goto",
+      "target": "http://127.0.0.1:8851/admin/orders?layout=std",
+      "status": "ok",
+      "ms": 269,
+      "detail": "http://127.0.0.1:8851/admin/orders?layout=std · 주문 관리 · aiget 데모",
+      "code": ""
+    },
+    {
+      "idx": 2,
+      "action": "wait_text",
+      "target": "주문 관리",
+      "status": "ok",
+      "ms": 180,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 3,
+      "action": "fill",
+      "target": "textbox \"주문번호\" uid=1_16",
+      "status": "ok",
+      "ms": 274,
+      "detail": "입력 완료 (textbox \"주문번호\" ← 20261130)",
+      "code": ""
+    },
+    {
+      "idx": 4,
+      "action": "fill",
+      "target": "combobox \"상태\" uid=1_18",
+      "status": "ok",
+      "ms": 247,
+      "detail": "입력 완료 (combobox \"상태\" ← 배송중)",
+      "code": ""
+    },
+    {
+      "idx": 5,
+      "action": "click",
+      "target": "button \"초기화\" uid=1_25",
+      "status": "ok",
+      "ms": 371,
+      "detail": "클릭 완료 (button \"초기화\")",
+      "code": ""
+    },
+    {
+      "idx": 6,
+      "action": "wait_text",
+      "target": "총 1건",
+      "status": "failed",
+      "ms": 5006,
+      "detail": "wait_for: Error: Timed out after waiting 5000ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize whitespace. Try a shorter distinctive substring.",
+      "code": "timeout"
+    }
+  ],
+  "tables": {},
+  "texts": {},
+  "assertions": [],
+  "evidence": [],
+  "failures": [
+    {
+      "code": "timeout",
+      "step": 6,
+      "action": "wait_text",
+      "message": "wait_for: Error: Timed out after waiting 5000ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize whitespace. Try a shorter distinctive substring."
+    }
+  ],
+  "mcp": {
+    "calls": 13,
+    "errors": 1,
+    "total_ms": 6713,
+    "server_startup": {
+      "spawn_s": 0.006,
+      "init_s": 0.969,
+      "tools_list_s": 0.015
+    },
+    "server": {
+      "name": "chrome_devtools",
+      "title": "Chrome DevTools MCP server",
+      "version": "1.14.0"
+    },
+    "violations": [],
+    "protocol": "2025-06-18"
+  },
+  "env": {
+    "page_id": 1,
+    "viewport": "1280x720",
+    "isolated_profile": true,
+    "allowed_patterns": [
+      "http://127.0.0.1:*/*"
+    ],
+    "blocked_patterns": [],
+    "allow_destructive": false,
+    "node": "/workspace/.tools/node/bin/node",
+    "chrome": "/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "out_dir": "/workspace/demos/aiget-webops-mcp/runs/mutation_20261201-121050/index_std"
+}

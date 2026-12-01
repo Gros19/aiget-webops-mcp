@@ -1,0 +1,906 @@
+{
+  "base_url": "http://127.0.0.1:38317",
+  "run_dir": "runs/e2e_20261201-153640",
+  "measured_at": "2026-12-01 15:37:34",
+  "session_setup": {
+    "cookies_captured": 2,
+    "http_only": 1,
+    "cookie_names": [
+      "aiget_demo_session",
+      "aiget_demo_rt"
+    ],
+    "session_file": "저장소 밖 임시 파일(실행 후 삭제)",
+    "profile_dir": "저장소 밖 임시 프로필(실행 후 삭제)"
+  },
+  "totals": {
+    "runs": 16,
+    "positive_ok": 4,
+    "positive_total": 4,
+    "negative_classified": 4,
+    "negative_total": 4,
+    "session_ok": 5,
+    "session_total": 5,
+    "retry_ok": 2,
+    "retry_total": 2,
+    "runner_ms_sum": 28466,
+    "mcp_calls_sum": 168,
+    "evidence_images": 11,
+    "evidence_bytes": 537485
+  },
+  "runs": [
+    {
+      "recipe": "admin_order_lookup",
+      "title": "관리자 주문 조회 → CSV",
+      "recipe_file": "recipes/admin_order_lookup.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 0,
+      "wall_s": 4.035,
+      "runner_ms": 2308,
+      "status": "ok",
+      "steps": 13,
+      "mcp_calls": 18,
+      "failures": [],
+      "tables": {
+        "orders": 2
+      },
+      "evidence": 2,
+      "evidence_bytes": 84484,
+      "http": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "ok",
+          "total_ms": 2308,
+          "steps": 13,
+          "steps_ok": 13,
+          "codes": [],
+          "first_failure": ""
+        }
+      ],
+      "recovered": false,
+      "session": {},
+      "startup": {
+        "spawn_s": 0.012,
+        "init_s": 1.361,
+        "tools_list_s": 0.017,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/admin_order_lookup",
+      "stdout_tail": "   13 screenshot        60ms  ok      증빙 저장 (final)",
+      "case": "admin_order_lookup",
+      "group": "대표",
+      "public_site": false
+    },
+    {
+      "recipe": "post_publish_verify",
+      "title": "글 발행 → 공개 URL HTTP 200 확인",
+      "recipe_file": "recipes/post_publish_verify.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 0,
+      "wall_s": 4.009,
+      "runner_ms": 2631,
+      "status": "ok",
+      "steps": 14,
+      "mcp_calls": 22,
+      "failures": [],
+      "tables": {},
+      "evidence": 2,
+      "evidence_bytes": 65283,
+      "http": {
+        "url": "http://127.0.0.1:38317/blog/post-0001",
+        "status": 200,
+        "ms": 20,
+        "bytes": 229
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "ok",
+          "total_ms": 2631,
+          "steps": 14,
+          "steps_ok": 14,
+          "codes": [],
+          "first_failure": ""
+        }
+      ],
+      "recovered": false,
+      "session": {},
+      "startup": {
+        "spawn_s": 0.007,
+        "init_s": 1.054,
+        "tools_list_s": 0.012,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/post_publish_verify",
+      "stdout_tail": "   14 screenshot        65ms  ok      증빙 저장 (public_page)",
+      "case": "post_publish_verify",
+      "group": "대표",
+      "public_site": false
+    },
+    {
+      "recipe": "table_to_json",
+      "title": "리포트 페이지 표 2개 → JSON/CSV",
+      "recipe_file": "recipes/table_to_json.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 0,
+      "wall_s": 2.709,
+      "runner_ms": 1348,
+      "status": "ok",
+      "steps": 10,
+      "mcp_calls": 9,
+      "failures": [],
+      "tables": {
+        "sales": 5,
+        "channels": 5
+      },
+      "evidence": 1,
+      "evidence_bytes": 54877,
+      "http": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "ok",
+          "total_ms": 1348,
+          "steps": 10,
+          "steps_ok": 10,
+          "codes": [],
+          "first_failure": ""
+        }
+      ],
+      "recovered": false,
+      "session": {},
+      "startup": {
+        "spawn_s": 0.008,
+        "init_s": 1.066,
+        "tools_list_s": 0.013,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/table_to_json",
+      "stdout_tail": "   10 screenshot        60ms  ok      증빙 저장 (report)",
+      "case": "table_to_json",
+      "group": "대표",
+      "public_site": false
+    },
+    {
+      "recipe": "public_page_check",
+      "title": "공개 테스트 페이지에서 폼 입력·HTTP 확인",
+      "recipe_file": "recipes/public_page_check.json",
+      "base_url": "https://httpbin.org",
+      "exit_code": 0,
+      "wall_s": 3.584,
+      "runner_ms": 2110,
+      "status": "ok",
+      "steps": 8,
+      "mcp_calls": 11,
+      "failures": [],
+      "tables": {},
+      "evidence": 1,
+      "evidence_bytes": 40667,
+      "http": {
+        "url": "https://httpbin.org/status/200",
+        "status": 200,
+        "ms": 227,
+        "bytes": 0
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "ok",
+          "total_ms": 2110,
+          "steps": 8,
+          "steps_ok": 8,
+          "codes": [],
+          "first_failure": ""
+        }
+      ],
+      "recovered": false,
+      "session": {},
+      "startup": {
+        "spawn_s": 0.007,
+        "init_s": 1.067,
+        "tools_list_s": 0.012,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/public_page_check",
+      "stdout_tail": "    8 http_check       227ms  ok      HTTP 200 · 227ms · 0B",
+      "case": "public_page_check",
+      "group": "대표",
+      "public_site": true
+    },
+    {
+      "recipe": "neg_index_button",
+      "title": "[음성대조] 위치(인덱스)로 버튼을 지목",
+      "recipe_file": "recipes/negative/neg_index_button.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 2,
+      "wall_s": 3.185,
+      "runner_ms": 1902,
+      "status": "failed",
+      "steps": 8,
+      "mcp_calls": 14,
+      "failures": [
+        "assertion_failed"
+      ],
+      "tables": {
+        "orders": 13
+      },
+      "evidence": 1,
+      "evidence_bytes": 90126,
+      "http": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "failed",
+          "total_ms": 1902,
+          "steps": 8,
+          "steps_ok": 7,
+          "codes": [
+            "assertion_failed"
+          ],
+          "first_failure": "rows_eq 불만족 — 기대 1, 관측 12",
+          "retry_decision": "중단(max_attempts)"
+        }
+      ],
+      "recovered": false,
+      "session": {},
+      "startup": {
+        "spawn_s": 0.006,
+        "init_s": 0.959,
+        "tools_list_s": 0.015,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/neg_index_button",
+      "stdout_tail": "   ! assertion_failed: rows_eq 불만족 — 기대 1, 관측 12",
+      "case": "neg_index_button",
+      "group": "음성대조",
+      "public_site": false
+    },
+    {
+      "recipe": "neg_login_wall",
+      "title": "[음성대조] 세션 없이 권한 필요 페이지 접근",
+      "recipe_file": "recipes/negative/neg_login_wall.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 2,
+      "wall_s": 2.062,
+      "runner_ms": 754,
+      "status": "failed",
+      "steps": 1,
+      "mcp_calls": 3,
+      "failures": [
+        "login_required"
+      ],
+      "tables": {},
+      "evidence": 0,
+      "evidence_bytes": 0,
+      "http": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "failed",
+          "total_ms": 754,
+          "steps": 1,
+          "steps_ok": 0,
+          "codes": [
+            "login_required"
+          ],
+          "first_failure": "로그인 화면으로 이동했다: http://127.0.0.1:38317/login?next=/admin/protected",
+          "retry_decision": "중단(max_attempts)"
+        }
+      ],
+      "recovered": false,
+      "session": {},
+      "startup": {
+        "spawn_s": 0.006,
+        "init_s": 1.006,
+        "tools_list_s": 0.012,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/neg_login_wall",
+      "stdout_tail": "   ! login_required: 로그인 화면으로 이동했다: http://127.0.0.1:38317/login?next=/admin/protected",
+      "case": "neg_login_wall",
+      "group": "음성대조",
+      "public_site": false
+    },
+    {
+      "recipe": "neg_slow_timeout",
+      "title": "[음성대조] 지연 페이지 + 짧은 대기",
+      "recipe_file": "recipes/negative/neg_slow_timeout.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 2,
+      "wall_s": 2.557,
+      "runner_ms": 1316,
+      "status": "failed",
+      "steps": 2,
+      "mcp_calls": 4,
+      "failures": [
+        "timeout"
+      ],
+      "tables": {},
+      "evidence": 0,
+      "evidence_bytes": 0,
+      "http": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "failed",
+          "total_ms": 1316,
+          "steps": 2,
+          "steps_ok": 1,
+          "codes": [
+            "timeout"
+          ],
+          "first_failure": "wait_for: Error: Timed out after waiting 700ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize whitespace. Try a s",
+          "retry_decision": "중단(max_attempts)"
+        }
+      ],
+      "recovered": false,
+      "session": {},
+      "startup": {
+        "spawn_s": 0.006,
+        "init_s": 0.95,
+        "tools_list_s": 0.011,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/neg_slow_timeout",
+      "stdout_tail": "   ! timeout: wait_for: Error: Timed out after waiting 700ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize",
+      "case": "neg_slow_timeout",
+      "group": "음성대조",
+      "public_site": false
+    },
+    {
+      "recipe": "neg_destructive_click",
+      "title": "[음성대조] 파괴적 동작(삭제) 클릭 시도",
+      "recipe_file": "recipes/negative/neg_destructive_click.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 2,
+      "wall_s": 2.296,
+      "runner_ms": 899,
+      "status": "failed",
+      "steps": 3,
+      "mcp_calls": 6,
+      "failures": [
+        "policy_blocked"
+      ],
+      "tables": {},
+      "evidence": 0,
+      "evidence_bytes": 0,
+      "http": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "failed",
+          "total_ms": 899,
+          "steps": 3,
+          "steps_ok": 2,
+          "codes": [
+            "policy_blocked"
+          ],
+          "first_failure": "[destructive_action_blocked] '삭제' 가 포함된 요소는 기본 차단이다 (시나리오 confirmed=False, 러너 allow_destructive=False) (대상: button \"삭제\")",
+          "retry_decision": "중단(max_attempts)"
+        }
+      ],
+      "recovered": false,
+      "session": {},
+      "startup": {
+        "spawn_s": 0.008,
+        "init_s": 1.096,
+        "tools_list_s": 0.014,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/neg_destructive_click",
+      "stdout_tail": "   ! policy_blocked: [destructive_action_blocked] '삭제' 가 포함된 요소는 기본 차단이다 (시나리오 confirmed=False, 러너 allow_destructive=False) (대상: button \"삭제\")",
+      "case": "neg_destructive_click",
+      "group": "음성대조",
+      "public_site": false
+    },
+    {
+      "recipe": "variant_slow_timeout_recovered",
+      "title": "[음성대조] 지연 페이지 + 짧은 대기 (변형)",
+      "recipe_file": "/workspace/demos/aiget-webops-mcp/runs/e2e_20261201-153640/recipes/variant_slow_timeout_recovered.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 0,
+      "wall_s": 4.554,
+      "runner_ms": 3201,
+      "status": "ok",
+      "steps": 3,
+      "mcp_calls": 6,
+      "failures": [],
+      "tables": {
+        "settle": 3
+      },
+      "evidence": 0,
+      "evidence_bytes": 0,
+      "http": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "ok",
+          "total_ms": 3201,
+          "steps": 3,
+          "steps_ok": 3,
+          "codes": [],
+          "first_failure": ""
+        }
+      ],
+      "recovered": false,
+      "session": {},
+      "startup": {
+        "spawn_s": 0.007,
+        "init_s": 1.026,
+        "tools_list_s": 0.015,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/variant_slow_timeout_recovered",
+      "stdout_tail": "    3 extract_table    141ms  ok      2행 추출 (#settle)",
+      "case": "variant_slow_timeout_recovered",
+      "group": "변형",
+      "variant_of": "recipes/negative/neg_slow_timeout.json",
+      "note": "같은 지연 페이지에서 대기만 8000ms 로 늘린 경우"
+    },
+    {
+      "recipe": "neg_session_missing",
+      "title": "[음성대조] 세션 미주입으로 보호 페이지 접근",
+      "recipe_file": "recipes/negative/neg_session_missing.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 2,
+      "wall_s": 1.932,
+      "runner_ms": 683,
+      "status": "failed",
+      "steps": 1,
+      "mcp_calls": 3,
+      "failures": [
+        "login_required"
+      ],
+      "tables": {},
+      "evidence": 0,
+      "evidence_bytes": 0,
+      "http": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "failed",
+          "total_ms": 683,
+          "steps": 1,
+          "steps_ok": 0,
+          "codes": [
+            "login_required"
+          ],
+          "first_failure": "로그인 화면으로 이동했다: http://127.0.0.1:38317/login?next=/admin/secure/orders",
+          "retry_decision": "중단(max_attempts)"
+        }
+      ],
+      "recovered": false,
+      "session": {},
+      "startup": {
+        "spawn_s": 0.006,
+        "init_s": 0.955,
+        "tools_list_s": 0.013,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/session_none",
+      "stdout_tail": "   ! login_required: 로그인 화면으로 이동했다: http://127.0.0.1:38317/login?next=/admin/secure/orders",
+      "case": "session_none",
+      "group": "세션",
+      "expect_status": "failed",
+      "expect_failure": "login_required",
+      "note": "세션 미주입 → 보호 페이지는 login_required 로 차단",
+      "classified_ok": true
+    },
+    {
+      "recipe": "session_admin_lookup",
+      "title": "로그인 세션 주입 후 관리자 주문 조회 → CSV",
+      "recipe_file": "recipes/session_admin_lookup.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 0,
+      "wall_s": 3.778,
+      "runner_ms": 2487,
+      "status": "ok",
+      "steps": 13,
+      "mcp_calls": 20,
+      "failures": [],
+      "tables": {
+        "orders": 2
+      },
+      "evidence": 1,
+      "evidence_bytes": 45867,
+      "http": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "ok",
+          "total_ms": 2487,
+          "steps": 13,
+          "steps_ok": 13,
+          "codes": [],
+          "first_failure": ""
+        }
+      ],
+      "recovered": false,
+      "session": {
+        "source": "file",
+        "mode": "cookies",
+        "path": "/tmp/webops-e2e-session-bqsf82sj/state.json",
+        "profile_dir": null,
+        "fingerprint": "2bbc10ba9b210cdc",
+        "file_mode": "0o600",
+        "cookies": [
+          {
+            "name": "aiget_demo_session",
+            "domain": "127.0.0.1",
+            "path": "/",
+            "http_only": false,
+            "secure": false,
+            "same_site": "Lax",
+            "has_expiry": true,
+            "value_len": 24
+          },
+          {
+            "name": "aiget_demo_rt",
+            "domain": "127.0.0.1",
+            "path": "/",
+            "http_only": true,
+            "secure": false,
+            "same_site": "Lax",
+            "has_expiry": true,
+            "value_len": 16
+          }
+        ],
+        "cookie_count": 2,
+        "http_only_count": 1,
+        "origins": [],
+        "warnings": [],
+        "applied": true,
+        "verified": [
+          "aiget_demo_session"
+        ],
+        "skipped": [
+          {
+            "name": "aiget_demo_rt",
+            "reason": "http_only"
+          }
+        ],
+        "missing": [],
+        "visible_cookies": [
+          "aiget_demo_session"
+        ],
+        "local_storage_keys": [],
+        "http_only_skipped": [
+          "aiget_demo_rt"
+        ],
+        "note": "HttpOnly 쿠키는 페이지 JS 로 설정할 수 없다 — 이 쿠키가 세션의 핵심이면 --session-profile(프로필) 방식으로 실행해야 한다"
+      },
+      "startup": {
+        "spawn_s": 0.007,
+        "init_s": 0.996,
+        "tools_list_s": 0.015,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/session_cookie_inject",
+      "stdout_tail": "   13 screenshot        72ms  ok      증빙 저장 (secure_orders)",
+      "case": "session_cookie_inject",
+      "group": "세션",
+      "expect_status": "ok",
+      "expect_failure": null,
+      "note": "쿠키 파일 주입(비-HttpOnly 세션 쿠키) → 조회·추출·판정까지 성공",
+      "classified_ok": true
+    },
+    {
+      "recipe": "neg_session_expired",
+      "title": "[음성대조] 만료·위조 세션 쿠키로 보호 페이지 접근",
+      "recipe_file": "recipes/negative/neg_session_expired.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 2,
+      "wall_s": 2.387,
+      "runner_ms": 1003,
+      "status": "failed",
+      "steps": 1,
+      "mcp_calls": 5,
+      "failures": [
+        "login_required"
+      ],
+      "tables": {},
+      "evidence": 0,
+      "evidence_bytes": 0,
+      "http": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "failed",
+          "total_ms": 1003,
+          "steps": 1,
+          "steps_ok": 0,
+          "codes": [
+            "login_required"
+          ],
+          "first_failure": "로그인 화면으로 이동했다: http://127.0.0.1:38317/login?next=/admin/secure/orders",
+          "retry_decision": "중단(max_attempts)"
+        }
+      ],
+      "recovered": false,
+      "session": {
+        "source": "file",
+        "mode": "cookies",
+        "path": "/tmp/webops-e2e-session-bqsf82sj/expired.json",
+        "profile_dir": null,
+        "fingerprint": "8d2bd14b06cf182a",
+        "file_mode": "0o600",
+        "cookies": [
+          {
+            "name": "aiget_demo_session",
+            "domain": "127.0.0.1",
+            "path": "/",
+            "http_only": false,
+            "secure": false,
+            "same_site": "Lax",
+            "has_expiry": true,
+            "value_len": 23
+          }
+        ],
+        "cookie_count": 1,
+        "http_only_count": 0,
+        "origins": [],
+        "warnings": [],
+        "applied": true,
+        "verified": [
+          "aiget_demo_session"
+        ],
+        "skipped": [],
+        "missing": [],
+        "visible_cookies": [
+          "aiget_demo_session"
+        ],
+        "local_storage_keys": [],
+        "http_only_skipped": []
+      },
+      "startup": {
+        "spawn_s": 0.007,
+        "init_s": 1.046,
+        "tools_list_s": 0.017,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/session_expired",
+      "stdout_tail": "   ! login_required: 로그인 화면으로 이동했다: http://127.0.0.1:38317/login?next=/admin/secure/orders",
+      "case": "session_expired",
+      "group": "세션",
+      "expect_status": "failed",
+      "expect_failure": "login_required",
+      "note": "위조·만료 토큰: 주입은 되지만 서버가 거부 → login_required",
+      "classified_ok": true
+    },
+    {
+      "recipe": "session_login",
+      "title": "세션 준비(로그인 1회) — 프로필에 세션 저장",
+      "recipe_file": "recipes/session_login.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 0,
+      "wall_s": 3.423,
+      "runner_ms": 2052,
+      "status": "ok",
+      "steps": 9,
+      "mcp_calls": 16,
+      "failures": [],
+      "tables": {},
+      "evidence": 1,
+      "evidence_bytes": 85739,
+      "http": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "ok",
+          "total_ms": 2052,
+          "steps": 9,
+          "steps_ok": 9,
+          "codes": [],
+          "first_failure": ""
+        }
+      ],
+      "recovered": false,
+      "session": {
+        "source": "profile",
+        "mode": "profile",
+        "path": null,
+        "profile_dir": "/tmp/webops-e2e-profile-f_1xhtq4",
+        "fingerprint": null,
+        "file_mode": null,
+        "cookies": [],
+        "cookie_count": 0,
+        "http_only_count": 0,
+        "origins": [],
+        "warnings": [],
+        "applied": true,
+        "verified": [],
+        "skipped": [],
+        "missing": [],
+        "note": "프로필 디렉터리를 브라우저가 직접 열었다 — 쿠키는 브라우저 저장소에 있다(HttpOnly 포함)"
+      },
+      "startup": {
+        "spawn_s": 0.008,
+        "init_s": 1.06,
+        "tools_list_s": 0.016,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/session_profile_seed",
+      "stdout_tail": "    9 screenshot        56ms  ok      증빙 저장 (logged_in)",
+      "case": "session_profile_seed",
+      "group": "세션",
+      "expect_status": "ok",
+      "expect_failure": null,
+      "note": "프로필에 로그인 1회(계정은 환경변수로만) — HttpOnly 쿠키까지 프로필에 저장",
+      "classified_ok": true
+    },
+    {
+      "recipe": "session_admin_lookup",
+      "title": "로그인 세션 주입 후 관리자 주문 조회 → CSV",
+      "recipe_file": "recipes/session_admin_lookup.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 0,
+      "wall_s": 3.827,
+      "runner_ms": 2484,
+      "status": "ok",
+      "steps": 13,
+      "mcp_calls": 20,
+      "failures": [],
+      "tables": {
+        "orders": 2
+      },
+      "evidence": 1,
+      "evidence_bytes": 45867,
+      "http": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "ok",
+          "total_ms": 2484,
+          "steps": 13,
+          "steps_ok": 13,
+          "codes": [],
+          "first_failure": ""
+        }
+      ],
+      "recovered": false,
+      "session": {
+        "source": "profile",
+        "mode": "profile",
+        "path": null,
+        "profile_dir": "/tmp/webops-e2e-profile-f_1xhtq4",
+        "fingerprint": null,
+        "file_mode": null,
+        "cookies": [],
+        "cookie_count": 0,
+        "http_only_count": 0,
+        "origins": [],
+        "warnings": [],
+        "applied": true,
+        "verified": [],
+        "skipped": [],
+        "missing": [],
+        "note": "프로필 디렉터리를 브라우저가 직접 열었다 — 쿠키는 브라우저 저장소에 있다(HttpOnly 포함)",
+        "visible_cookies": [
+          "aiget_demo_session"
+        ]
+      },
+      "startup": {
+        "spawn_s": 0.007,
+        "init_s": 1.04,
+        "tools_list_s": 0.015,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/session_profile_reuse",
+      "stdout_tail": "   13 screenshot        68ms  ok      증빙 저장 (secure_orders)",
+      "case": "session_profile_reuse",
+      "group": "세션",
+      "expect_status": "ok",
+      "expect_failure": null,
+      "note": "새 프로세스가 프로필만으로 로그인 없이 시작(자격증명 미전달)",
+      "classified_ok": true
+    },
+    {
+      "recipe": "flaky_settle_retry",
+      "title": "일시 오류(503) 페이지 — 재시도로 복구",
+      "recipe_file": "recipes/flaky_settle_retry.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 2,
+      "wall_s": 4.161,
+      "runner_ms": 2735,
+      "status": "failed",
+      "steps": 2,
+      "mcp_calls": 4,
+      "failures": [
+        "timeout"
+      ],
+      "tables": {},
+      "evidence": 0,
+      "evidence_bytes": 0,
+      "http": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "failed",
+          "total_ms": 2735,
+          "steps": 2,
+          "steps_ok": 1,
+          "codes": [
+            "timeout"
+          ],
+          "first_failure": "wait_for: Error: Timed out after waiting 2000ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize whitespace. Try a ",
+          "retry_decision": "중단(max_attempts)"
+        }
+      ],
+      "recovered": false,
+      "session": {},
+      "startup": {
+        "spawn_s": 0.008,
+        "init_s": 1.184,
+        "tools_list_s": 0.013,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/flaky_no_retry",
+      "stdout_tail": "   ! timeout: wait_for: Error: Timed out after waiting 2000ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normaliz",
+      "case": "flaky_no_retry",
+      "group": "재시도",
+      "expect_status": "failed",
+      "expect_failure": "timeout",
+      "note": "503 첫 응답 — 재시도 없음 → timeout",
+      "classified_ok": true
+    },
+    {
+      "recipe": "flaky_settle_retry",
+      "title": "일시 오류(503) 페이지 — 재시도로 복구",
+      "recipe_file": "recipes/flaky_settle_retry.json",
+      "base_url": "http://127.0.0.1:38317",
+      "exit_code": 0,
+      "wall_s": 5.028,
+      "runner_ms": 553,
+      "status": "ok",
+      "steps": 6,
+      "mcp_calls": 7,
+      "failures": [],
+      "tables": {
+        "settle": 3
+      },
+      "evidence": 1,
+      "evidence_bytes": 24575,
+      "http": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "failed",
+          "total_ms": 2630,
+          "steps": 2,
+          "steps_ok": 1,
+          "codes": [
+            "timeout"
+          ],
+          "first_failure": "wait_for: Error: Timed out after waiting 2000ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize whitespace. Try a ",
+          "retry_decision": "재시도(transient) · 400ms 후"
+        },
+        {
+          "attempt": 2,
+          "status": "ok",
+          "total_ms": 553,
+          "steps": 6,
+          "steps_ok": 6,
+          "codes": [],
+          "first_failure": "",
+          "recovered": true
+        }
+      ],
+      "recovered": true,
+      "session": {},
+      "startup": {
+        "spawn_s": 0.006,
+        "init_s": 0.966,
+        "tools_list_s": 0.012,
+        "charged": true
+      },
+      "out": "runs/e2e_20261201-153640/flaky_retry",
+      "stdout_tail": "    6 screenshot        51ms  ok      증빙 저장 (settled)",
+      "case": "flaky_retry",
+      "group": "재시도",
+      "expect_status": "ok",
+      "expect_failure": null,
+      "note": "같은 페이지에서 --retry 2 → 두 번째 시도에서 복구",
+      "classified_ok": true
+    }
+  ]
+}

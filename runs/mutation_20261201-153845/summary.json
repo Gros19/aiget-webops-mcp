@@ -1,0 +1,70 @@
+{
+  "base_url": "http://127.0.0.1:35655",
+  "measured_at": "2026-12-01 15:39:04",
+  "tally": {
+    "name_pass_of_2": 2,
+    "index_pass_of_2": 0
+  },
+  "runs": [
+    {
+      "strategy": "name",
+      "layout": "std",
+      "status": "ok",
+      "runner_ms": 2253,
+      "wall_s": 3.589,
+      "data_rows": 1,
+      "summary_text": "총 1건",
+      "clicked": [
+        "button \"조회\" uid=1_30"
+      ],
+      "failures": [],
+      "out": "runs/mutation_20261201-153845/name_std"
+    },
+    {
+      "strategy": "index",
+      "layout": "std",
+      "status": "failed",
+      "runner_ms": 6784,
+      "wall_s": 8.241,
+      "data_rows": null,
+      "summary_text": null,
+      "clicked": [
+        "button \"초기화\" uid=1_31"
+      ],
+      "failures": [
+        "timeout"
+      ],
+      "out": "runs/mutation_20261201-153845/index_std"
+    },
+    {
+      "strategy": "name",
+      "layout": "alt",
+      "status": "ok",
+      "runner_ms": 2253,
+      "wall_s": 3.79,
+      "data_rows": 1,
+      "summary_text": "총 1건",
+      "clicked": [
+        "button \"조회\" uid=1_124"
+      ],
+      "failures": [],
+      "out": "runs/mutation_20261201-153845/name_alt"
+    },
+    {
+      "strategy": "index",
+      "layout": "alt",
+      "status": "failed",
+      "runner_ms": 1553,
+      "wall_s": 2.978,
+      "data_rows": null,
+      "summary_text": null,
+      "clicked": [
+        "button \"삭제\" uid=1_42"
+      ],
+      "failures": [
+        "policy_blocked"
+      ],
+      "out": "runs/mutation_20261201-153845/index_alt"
+    }
+  ]
+}

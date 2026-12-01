@@ -1,0 +1,26 @@
+{
+  "id": "post_publish_verify",
+  "title": "글 발행 → 공개 URL HTTP 200 확인",
+  "purpose": "관리자 화면에서 글을 발행하고, 화면에 나온 공개 URL 을 밖에서 직접 요청해 200 과 본문 노출을 확인한다. '발행했다는데 안 열리는' 사고를 막는 시나리오.",
+  "allow_hosts": ["127.0.0.1", "localhost"],
+  "vars": {
+    "post_title": "aiget 웹 자동화 검증 글",
+    "post_body": "chrome-devtools-mcp 기반 발행·검증 자동화의 E2E 확인용 본문입니다."
+  },
+  "steps": [
+    {"action": "goto", "url": "{base}/blog/new"},
+    {"action": "wait_text", "text": ["글쓰기"], "timeout_ms": 8000},
+    {"action": "fill", "target": {"role": "textbox", "name": "제목", "exact": true}, "value": "{post_title}"},
+    {"action": "fill", "target": {"role": "textbox", "name": "본문", "exact": true}, "value": "{post_body}"},
+    {"action": "click", "target": {"role": "button", "name": "발행", "exact": true}},
+    {"action": "wait_text", "text": ["발행 완료"], "timeout_ms": 8000},
+    {"action": "capture_link", "scope": "#result", "match": "/blog/", "name": "post_url"},
+    {"action": "screenshot", "label": "published"},
+    {"action": "http_check", "url": "{post_url}", "expect": 200},
+    {"action": "goto", "url": "{post_url}"},
+    {"action": "wait_text", "text": ["{post_title}"], "timeout_ms": 8000},
+    {"action": "text", "selector": "h1", "name": "post_heading"},
+    {"action": "assert", "kind": "text_equals", "name": "post_heading", "value": "{post_title}"},
+    {"action": "screenshot", "label": "public_page"}
+  ]
+}

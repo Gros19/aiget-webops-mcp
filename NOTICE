@@ -1,0 +1,10 @@
+aiget-webops-mcp
+Copyright 2026 aiget
+
+This product includes software developed by the Chrome DevTools team at Google
+as part of the chrome-devtools-mcp project (https://github.com/ChromeDevTools/chrome-devtools-mcp),
+licensed under the Apache License, Version 2.0.
+
+This product drives Google Chrome (or chrome-headless-shell) through the Chrome
+DevTools Protocol. Google Chrome and chrome-headless-shell are distributed under
+their own license terms and are not bundled with this repository.

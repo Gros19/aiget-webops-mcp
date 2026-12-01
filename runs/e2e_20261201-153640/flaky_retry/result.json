@@ -1,0 +1,182 @@
+{
+  "recipe": "flaky_settle_retry",
+  "title": "일시 오류(503) 페이지 — 재시도로 복구",
+  "recipe_file": "",
+  "base_url": "http://127.0.0.1:38317",
+  "started_at": "2026-12-01 15:37:33",
+  "total_ms": 553,
+  "status": "ok",
+  "page": {
+    "url": "http://127.0.0.1:38317/flaky?key=retry&fail=1",
+    "title": "정산 집계"
+  },
+  "steps": [
+    {
+      "idx": 1,
+      "action": "goto",
+      "target": "http://127.0.0.1:38317/flaky?key=retry&fail=1",
+      "status": "ok",
+      "ms": 237,
+      "detail": "http://127.0.0.1:38317/flaky?key=retry&fail=1 · 정산 집계",
+      "code": ""
+    },
+    {
+      "idx": 2,
+      "action": "wait_text",
+      "target": "집계 완료",
+      "status": "ok",
+      "ms": 132,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 3,
+      "action": "extract_table",
+      "target": "#settle",
+      "status": "ok",
+      "ms": 130,
+      "detail": "2행 추출 (#settle)",
+      "code": ""
+    },
+    {
+      "idx": 4,
+      "action": "assert",
+      "target": "rows_eq:settle",
+      "status": "ok",
+      "ms": 0,
+      "detail": "판정 통과 (rows_eq)",
+      "code": ""
+    },
+    {
+      "idx": 5,
+      "action": "assert",
+      "target": "field_any_eq:settle.건수",
+      "status": "ok",
+      "ms": 0,
+      "detail": "판정 통과 (field_any_eq)",
+      "code": ""
+    },
+    {
+      "idx": 6,
+      "action": "screenshot",
+      "target": "settled",
+      "status": "ok",
+      "ms": 51,
+      "detail": "증빙 저장 (settled)",
+      "code": ""
+    }
+  ],
+  "tables": {
+    "settle": {
+      "count": 3,
+      "rows": [
+        [
+          "구분",
+          "건수"
+        ],
+        [
+          "정상",
+          "128"
+        ],
+        [
+          "보류",
+          "4"
+        ]
+      ]
+    }
+  },
+  "texts": {},
+  "assertions": [
+    {
+      "kind": "rows_eq",
+      "name": "settle",
+      "expected": 2,
+      "observed": 2,
+      "ok": true
+    },
+    {
+      "kind": "field_any_eq",
+      "name": "settle.건수",
+      "expected": "128",
+      "observed": [
+        "128",
+        "4"
+      ],
+      "ok": true
+    }
+  ],
+  "evidence": [
+    {
+      "label": "settled",
+      "attempt": 2,
+      "file": "evidence/a2-01_settled.png",
+      "bytes": 24575,
+      "sha256": "3b96c759ab287a3e69512d7f6a0138dfb07f734c2c947909d2f03ba704fae5a5"
+    }
+  ],
+  "failures": [],
+  "mcp": {
+    "calls": 7,
+    "errors": 0,
+    "total_ms": 510,
+    "server_startup": {
+      "spawn_s": 0.006,
+      "init_s": 0.966,
+      "tools_list_s": 0.012,
+      "charged": true
+    },
+    "server": {
+      "name": "chrome_devtools",
+      "title": "Chrome DevTools MCP server",
+      "version": "1.14.0"
+    },
+    "violations": [],
+    "protocol": "2025-06-18"
+  },
+  "env": {
+    "page_id": 1,
+    "viewport": "1280x720",
+    "isolated_profile": true,
+    "profile_dir": null,
+    "allowed_patterns": [
+      "http://127.0.0.1:*/*"
+    ],
+    "blocked_patterns": [],
+    "allow_destructive": false,
+    "attempt": 2,
+    "retry": {
+      "max_attempts": 2,
+      "backoff_ms": 400,
+      "max_backoff_ms": 4000
+    },
+    "node": "/workspace/.tools/node/bin/node",
+    "chrome": "/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "out_dir": "/workspace/demos/aiget-webops-mcp/runs/e2e_20261201-153640/flaky_retry",
+  "session": {},
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "total_ms": 2630,
+      "steps": 2,
+      "steps_ok": 1,
+      "codes": [
+        "timeout"
+      ],
+      "first_failure": "wait_for: Error: Timed out after waiting 2000ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize whitespace. Try a ",
+      "retry_decision": "재시도(transient) · 400ms 후"
+    },
+    {
+      "attempt": 2,
+      "status": "ok",
+      "total_ms": 553,
+      "steps": 6,
+      "steps_ok": 6,
+      "codes": [],
+      "first_failure": "",
+      "recovered": true
+    }
+  ],
+  "recovered": true
+}

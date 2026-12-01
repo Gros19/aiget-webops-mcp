@@ -1,0 +1,26 @@
+{
+  "id": "session_admin_lookup",
+  "title": "로그인 세션 주입 후 관리자 주문 조회 → CSV",
+  "purpose": "로그인해야 열리는 관리자 페이지에서 주문을 조회해 표를 뽑는다. 세션은 실행 시점에 --session-profile 또는 --session-file 로 외부 주입하며, 시나리오 파일에는 비밀값이 없다. 세션이 없으면 이 시나리오는 login_required 로 멈춘다(그것이 정상 동작이다).",
+  "allow_hosts": ["127.0.0.1", "localhost"],
+  "requires_session": true,
+  "vars": {
+    "order_id": "20261130",
+    "status": "배송중"
+  },
+  "steps": [
+    {"action": "goto", "url": "{base}/admin/secure/orders"},
+    {"action": "wait_text", "text": ["주문 관리"], "timeout_ms": 8000},
+    {"action": "text", "selector": "#session-user", "name": "who"},
+    {"action": "fill", "target": {"role": "textbox", "name": "주문번호"}, "value": "{order_id}"},
+    {"action": "fill", "target": {"role": "combobox", "name": "상태"}, "value": "{status}"},
+    {"action": "click", "target": {"role": "button", "name": "조회", "exact": true}},
+    {"action": "wait_text", "text": ["총 1건"], "timeout_ms": 5000},
+    {"action": "text", "selector": "#summary", "name": "summary"},
+    {"action": "extract_table", "selector": "#orders", "name": "orders"},
+    {"action": "assert", "kind": "rows_eq", "name": "orders", "value": 1},
+    {"action": "assert", "kind": "field_all_eq", "table": "orders", "field": "상태", "value": "배송중"},
+    {"action": "assert", "kind": "text_contains", "name": "who", "value": "로그인 사용자"},
+    {"action": "screenshot", "label": "secure_orders", "full_page": true}
+  ]
+}

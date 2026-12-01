@@ -1,0 +1,279 @@
+{
+  "recipe": "neg_index_button",
+  "title": "[음성대조] 위치(인덱스)로 버튼을 지목",
+  "recipe_file": "",
+  "base_url": "http://127.0.0.1:38317",
+  "started_at": "2026-12-01 15:36:56",
+  "total_ms": 1902,
+  "status": "failed",
+  "page": {
+    "url": "http://127.0.0.1:38317/admin/orders?layout=std",
+    "title": "주문 관리 · aiget 데모"
+  },
+  "steps": [
+    {
+      "idx": 1,
+      "action": "goto",
+      "target": "http://127.0.0.1:38317/admin/orders?layout=std",
+      "status": "ok",
+      "ms": 274,
+      "detail": "http://127.0.0.1:38317/admin/orders?layout=std · 주문 관리 · aiget 데모",
+      "code": ""
+    },
+    {
+      "idx": 2,
+      "action": "wait_text",
+      "target": "주문 관리",
+      "status": "ok",
+      "ms": 163,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 3,
+      "action": "fill",
+      "target": "textbox \"주문번호\" uid=1_22",
+      "status": "ok",
+      "ms": 251,
+      "detail": "입력 완료 (textbox \"주문번호\" ← 20261130)",
+      "code": ""
+    },
+    {
+      "idx": 4,
+      "action": "fill",
+      "target": "combobox \"상태\" uid=1_24",
+      "status": "ok",
+      "ms": 238,
+      "detail": "입력 완료 (combobox \"상태\" ← 배송중)",
+      "code": ""
+    },
+    {
+      "idx": 5,
+      "action": "click",
+      "target": "button \"초기화\" uid=1_31",
+      "status": "ok",
+      "ms": 372,
+      "detail": "클릭 완료 (button \"초기화\")",
+      "code": ""
+    },
+    {
+      "idx": 6,
+      "action": "screenshot",
+      "target": "wrong_button",
+      "status": "ok",
+      "ms": 49,
+      "detail": "증빙 저장 (wrong_button)",
+      "code": ""
+    },
+    {
+      "idx": 7,
+      "action": "extract_table",
+      "target": "#orders",
+      "status": "ok",
+      "ms": 141,
+      "detail": "12행 추출 (#orders)",
+      "code": ""
+    },
+    {
+      "idx": 8,
+      "action": "assert",
+      "target": "rows_eq:orders",
+      "status": "failed",
+      "ms": 0,
+      "detail": "rows_eq 불만족 — 기대 1, 관측 12",
+      "code": "assertion_failed"
+    }
+  ],
+  "tables": {
+    "orders": {
+      "count": 13,
+      "rows": [
+        [
+          "주문번호",
+          "고객",
+          "상태",
+          "금액",
+          "일자",
+          "작업"
+        ],
+        [
+          "20261130-0001",
+          "가온상회",
+          "배송중",
+          "31,000원",
+          "2026-11-30",
+          "삭제"
+        ],
+        [
+          "20261130-0002",
+          "누리물산",
+          "결제완료",
+          "128,000원",
+          "2026-11-30",
+          "삭제"
+        ],
+        [
+          "20261129-0007",
+          "다온테크",
+          "배송완료",
+          "8,500원",
+          "2026-11-29",
+          "삭제"
+        ],
+        [
+          "20261129-0008",
+          "라온상사",
+          "취소",
+          "44,000원",
+          "2026-11-29",
+          "삭제"
+        ],
+        [
+          "20261128-0012",
+          "마루유통",
+          "배송완료",
+          "12,000원",
+          "2026-11-28",
+          "삭제"
+        ],
+        [
+          "20261128-0013",
+          "바른식품",
+          "결제완료",
+          "66,000원",
+          "2026-11-28",
+          "삭제"
+        ],
+        [
+          "20261127-0003",
+          "사나래",
+          "배송중",
+          "23,900원",
+          "2026-11-27",
+          "삭제"
+        ],
+        [
+          "20261127-0004",
+          "아라상회",
+          "배송완료",
+          "51,000원",
+          "2026-11-27",
+          "삭제"
+        ],
+        [
+          "20261126-0009",
+          "자연농원",
+          "결제완료",
+          "97,000원",
+          "2026-11-26",
+          "삭제"
+        ],
+        [
+          "20261126-0010",
+          "차오름",
+          "취소",
+          "15,000원",
+          "2026-11-26",
+          "삭제"
+        ],
+        [
+          "20261125-0005",
+          "카라반커피",
+          "배송완료",
+          "34,500원",
+          "2026-11-25",
+          "삭제"
+        ],
+        [
+          "20261125-0006",
+          "타래공방",
+          "배송중",
+          "78,000원",
+          "2026-11-25",
+          "삭제"
+        ]
+      ]
+    }
+  },
+  "texts": {},
+  "assertions": [
+    {
+      "kind": "rows_eq",
+      "name": "orders",
+      "expected": 1,
+      "observed": 12,
+      "ok": false
+    }
+  ],
+  "evidence": [
+    {
+      "label": "wrong_button",
+      "attempt": 1,
+      "file": "evidence/01_wrong_button.png",
+      "bytes": 90126,
+      "sha256": "37c7c21b04f77ebdd35dc28fde12a0e96f7b9fda6d53c434b12651d565234baa"
+    }
+  ],
+  "failures": [
+    {
+      "code": "assertion_failed",
+      "step": 8,
+      "action": "assert",
+      "message": "rows_eq 불만족 — 기대 1, 관측 12"
+    }
+  ],
+  "mcp": {
+    "calls": 14,
+    "errors": 0,
+    "total_ms": 1837,
+    "server_startup": {
+      "spawn_s": 0.006,
+      "init_s": 0.959,
+      "tools_list_s": 0.015,
+      "charged": true
+    },
+    "server": {
+      "name": "chrome_devtools",
+      "title": "Chrome DevTools MCP server",
+      "version": "1.14.0"
+    },
+    "violations": [],
+    "protocol": "2025-06-18"
+  },
+  "env": {
+    "page_id": 1,
+    "viewport": "1280x720",
+    "isolated_profile": true,
+    "profile_dir": null,
+    "allowed_patterns": [
+      "http://127.0.0.1:*/*"
+    ],
+    "blocked_patterns": [],
+    "allow_destructive": false,
+    "attempt": 1,
+    "retry": {
+      "max_attempts": 1,
+      "backoff_ms": 500,
+      "max_backoff_ms": 4000
+    },
+    "node": "/workspace/.tools/node/bin/node",
+    "chrome": "/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "out_dir": "/workspace/demos/aiget-webops-mcp/runs/e2e_20261201-153640/neg_index_button",
+  "session": {},
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "total_ms": 1902,
+      "steps": 8,
+      "steps_ok": 7,
+      "codes": [
+        "assertion_failed"
+      ],
+      "first_failure": "rows_eq 불만족 — 기대 1, 관측 12",
+      "retry_decision": "중단(max_attempts)"
+    }
+  ],
+  "recovered": false
+}

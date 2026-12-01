@@ -1,0 +1,116 @@
+{
+  "recipe": "variant_slow_timeout_recovered",
+  "title": "[음성대조] 지연 페이지 + 짧은 대기 (변형)",
+  "recipe_file": "",
+  "base_url": "http://127.0.0.1:38317",
+  "started_at": "2026-12-01 15:37:06",
+  "total_ms": 3201,
+  "status": "ok",
+  "page": {
+    "url": "http://127.0.0.1:38317/slow?delay=2500",
+    "title": "지연 페이지"
+  },
+  "steps": [
+    {
+      "idx": 1,
+      "action": "goto",
+      "target": "http://127.0.0.1:38317/slow?delay=2500",
+      "status": "ok",
+      "ms": 259,
+      "detail": "http://127.0.0.1:38317/slow?delay=2500 · 지연 페이지",
+      "code": ""
+    },
+    {
+      "idx": 2,
+      "action": "wait_text",
+      "target": "집계 완료",
+      "status": "ok",
+      "ms": 2414,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 3,
+      "action": "extract_table",
+      "target": "#settle",
+      "status": "ok",
+      "ms": 141,
+      "detail": "2행 추출 (#settle)",
+      "code": ""
+    }
+  ],
+  "tables": {
+    "settle": {
+      "count": 3,
+      "rows": [
+        [
+          "구분",
+          "건수"
+        ],
+        [
+          "정상",
+          "128"
+        ],
+        [
+          "보류",
+          "4"
+        ]
+      ]
+    }
+  },
+  "texts": {},
+  "assertions": [],
+  "evidence": [],
+  "failures": [],
+  "mcp": {
+    "calls": 6,
+    "errors": 0,
+    "total_ms": 3167,
+    "server_startup": {
+      "spawn_s": 0.007,
+      "init_s": 1.026,
+      "tools_list_s": 0.015,
+      "charged": true
+    },
+    "server": {
+      "name": "chrome_devtools",
+      "title": "Chrome DevTools MCP server",
+      "version": "1.14.0"
+    },
+    "violations": [],
+    "protocol": "2025-06-18"
+  },
+  "env": {
+    "page_id": 1,
+    "viewport": "1280x720",
+    "isolated_profile": true,
+    "profile_dir": null,
+    "allowed_patterns": [
+      "http://127.0.0.1:*/*"
+    ],
+    "blocked_patterns": [],
+    "allow_destructive": false,
+    "attempt": 1,
+    "retry": {
+      "max_attempts": 1,
+      "backoff_ms": 500,
+      "max_backoff_ms": 4000
+    },
+    "node": "/workspace/.tools/node/bin/node",
+    "chrome": "/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "out_dir": "/workspace/demos/aiget-webops-mcp/runs/e2e_20261201-153640/variant_slow_timeout_recovered",
+  "session": {},
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "ok",
+      "total_ms": 3201,
+      "steps": 3,
+      "steps_ok": 3,
+      "codes": [],
+      "first_failure": ""
+    }
+  ],
+  "recovered": false
+}

@@ -1,0 +1,227 @@
+{
+  "recipe": "post_publish_verify",
+  "title": "글 발행 → 공개 URL HTTP 200 확인",
+  "recipe_file": "",
+  "base_url": "http://127.0.0.1:35635",
+  "started_at": "2026-12-01 15:38:31",
+  "total_ms": 2062,
+  "status": "ok",
+  "page": {
+    "url": "http://127.0.0.1:35635/blog/post-0004",
+    "title": "aiget 웹 자동화 검증 글"
+  },
+  "steps": [
+    {
+      "idx": 1,
+      "action": "goto",
+      "target": "http://127.0.0.1:35635/blog/new",
+      "status": "ok",
+      "ms": 235,
+      "detail": "http://127.0.0.1:35635/blog/new · 글쓰기 · aiget 데모",
+      "code": ""
+    },
+    {
+      "idx": 2,
+      "action": "wait_text",
+      "target": "글쓰기",
+      "status": "ok",
+      "ms": 129,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 3,
+      "action": "fill",
+      "target": "textbox \"제목\" uid=6_16",
+      "status": "ok",
+      "ms": 250,
+      "detail": "입력 완료 (textbox \"제목\" ← aiget 웹 자동화 검증 글)",
+      "code": ""
+    },
+    {
+      "idx": 4,
+      "action": "fill",
+      "target": "textbox \"본문\" uid=6_19",
+      "status": "ok",
+      "ms": 290,
+      "detail": "입력 완료 (textbox \"본문\" ← chrome-devtools-mcp 기반 발행·검증 자동화의 E2E 확인용 본문입니다.)",
+      "code": ""
+    },
+    {
+      "idx": 5,
+      "action": "click",
+      "target": "button \"발행\" uid=6_20",
+      "status": "ok",
+      "ms": 359,
+      "detail": "클릭 완료 (button \"발행\")",
+      "code": ""
+    },
+    {
+      "idx": 6,
+      "action": "wait_text",
+      "target": "발행 완료",
+      "status": "ok",
+      "ms": 123,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 7,
+      "action": "capture_link",
+      "target": "",
+      "status": "ok",
+      "ms": 104,
+      "detail": "링크 확보 http://127.0.0.1:35635/blog/post-0004",
+      "code": ""
+    },
+    {
+      "idx": 8,
+      "action": "screenshot",
+      "target": "published",
+      "status": "ok",
+      "ms": 42,
+      "detail": "증빙 저장 (published)",
+      "code": ""
+    },
+    {
+      "idx": 9,
+      "action": "http_check",
+      "target": "http://127.0.0.1:35635/blog/post-0004",
+      "status": "ok",
+      "ms": 18,
+      "detail": "HTTP 200 · 18ms · 229B",
+      "code": ""
+    },
+    {
+      "idx": 10,
+      "action": "goto",
+      "target": "http://127.0.0.1:35635/blog/post-0004",
+      "status": "ok",
+      "ms": 254,
+      "detail": "http://127.0.0.1:35635/blog/post-0004 · aiget 웹 자동화 검증 글",
+      "code": ""
+    },
+    {
+      "idx": 11,
+      "action": "wait_text",
+      "target": "aiget 웹 자동화 검증 글",
+      "status": "ok",
+      "ms": 122,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 12,
+      "action": "text",
+      "target": "h1",
+      "status": "ok",
+      "ms": 103,
+      "detail": "post_heading = aiget 웹 자동화 검증 글",
+      "code": ""
+    },
+    {
+      "idx": 13,
+      "action": "assert",
+      "target": "text_equals:post_heading",
+      "status": "ok",
+      "ms": 0,
+      "detail": "판정 통과 (text_equals)",
+      "code": ""
+    },
+    {
+      "idx": 14,
+      "action": "screenshot",
+      "target": "public_page",
+      "status": "ok",
+      "ms": 31,
+      "detail": "증빙 저장 (public_page)",
+      "code": ""
+    }
+  ],
+  "tables": {},
+  "texts": {
+    "post_url": "http://127.0.0.1:35635/blog/post-0004",
+    "http": {
+      "url": "http://127.0.0.1:35635/blog/post-0004",
+      "status": 200,
+      "ms": 18,
+      "bytes": 229
+    },
+    "post_heading": "aiget 웹 자동화 검증 글"
+  },
+  "assertions": [
+    {
+      "kind": "text_equals",
+      "name": "post_heading",
+      "expected": "aiget 웹 자동화 검증 글",
+      "observed": "aiget 웹 자동화 검증 글",
+      "ok": true
+    }
+  ],
+  "evidence": [
+    {
+      "label": "published",
+      "attempt": 1,
+      "file": "evidence/01_published.png",
+      "bytes": 34272,
+      "sha256": "7a5adbec8b9f6c43656a31b2e496a3490d06938890b40ac5f636905a8c1c15e4"
+    },
+    {
+      "label": "public_page",
+      "attempt": 1,
+      "file": "evidence/02_public_page.png",
+      "bytes": 31011,
+      "sha256": "47666022fc2cc05c61f2d7bd0dfb2911626c552bc7e4b7c5fefcb273d2009e0a"
+    }
+  ],
+  "failures": [],
+  "mcp": {
+    "calls": 22,
+    "errors": 0,
+    "total_ms": 2011,
+    "server_startup": {
+      "charged": false,
+      "reused": true
+    },
+    "server": {
+      "name": "chrome_devtools",
+      "title": "Chrome DevTools MCP server",
+      "version": "1.14.0"
+    },
+    "violations": [],
+    "protocol": "2025-06-18"
+  },
+  "env": {
+    "page_id": 1,
+    "viewport": "1280x720",
+    "isolated_profile": true,
+    "profile_dir": null,
+    "allowed_patterns": [
+      "http://127.0.0.1:*/*"
+    ],
+    "blocked_patterns": [],
+    "allow_destructive": false,
+    "attempt": 1,
+    "retry": {
+      "max_attempts": 1,
+      "backoff_ms": 500,
+      "max_backoff_ms": 4000
+    },
+    "node": "/workspace/.tools/node/bin/node",
+    "chrome": "/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "out_dir": "/workspace/demos/aiget-webops-mcp/runs/bench_20261201-153752/warm_mixed_1796107107460353129/post_publish_verify",
+  "session": {},
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "ok",
+      "total_ms": 2062,
+      "steps": 14,
+      "steps_ok": 14,
+      "codes": [],
+      "first_failure": ""
+    }
+  ],
+  "recovered": false
+}

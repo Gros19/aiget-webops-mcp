@@ -1,0 +1,29 @@
+__pycache__/
+*.pyc
+node_modules/
+.pytest_cache/
+
+# 실행 중 생기는 임시 파일만 제외한다. runs/<실행>/result.json·report.md·evidence/ 는 증빙이라 저장소에 둔다.
+runs/**/*.tmp
+runs/**/*.log
+runs/**/session_*/
+runs/**/profile*/
+!runs/**/session_cookie_inject/
+!runs/**/session_profile_seed/
+!runs/**/session_profile_reuse/
+!runs/**/session_expired/
+!runs/**/session_none/
+
+# 배포용 압축 산출물: 저장소가 원본이다
+dist/
+*.zip
+
+# 세션·쿠키·프로필 비밀값은 저장소에 두지 않는다(코드가 저장소 안 경로도 거부한다)
+sessions/
+*.session.json
+cookies.json
+state.json
+*_state.json
+storage_state*.json
+profiles/
+chrome-profile/

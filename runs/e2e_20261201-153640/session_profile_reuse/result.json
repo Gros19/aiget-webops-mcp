@@ -1,0 +1,265 @@
+{
+  "recipe": "session_admin_lookup",
+  "title": "로그인 세션 주입 후 관리자 주문 조회 → CSV",
+  "recipe_file": "",
+  "base_url": "http://127.0.0.1:38317",
+  "started_at": "2026-12-01 15:37:22",
+  "total_ms": 2484,
+  "status": "ok",
+  "page": {
+    "url": "http://127.0.0.1:38317/admin/secure/orders",
+    "title": "주문 관리 · aiget 데모"
+  },
+  "steps": [
+    {
+      "idx": 1,
+      "action": "goto",
+      "target": "http://127.0.0.1:38317/admin/secure/orders",
+      "status": "ok",
+      "ms": 247,
+      "detail": "http://127.0.0.1:38317/admin/secure/orders · 주문 관리 · aiget 데모",
+      "code": ""
+    },
+    {
+      "idx": 2,
+      "action": "wait_text",
+      "target": "주문 관리",
+      "status": "ok",
+      "ms": 168,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 3,
+      "action": "text",
+      "target": "#session-user",
+      "status": "ok",
+      "ms": 105,
+      "detail": "who = 로그인 사용자: aiget-demo · 로그아웃",
+      "code": ""
+    },
+    {
+      "idx": 4,
+      "action": "fill",
+      "target": "textbox \"주문번호\" uid=1_26",
+      "status": "ok",
+      "ms": 274,
+      "detail": "입력 완료 (textbox \"주문번호\" ← 20261130)",
+      "code": ""
+    },
+    {
+      "idx": 5,
+      "action": "fill",
+      "target": "combobox \"상태\" uid=1_28",
+      "status": "ok",
+      "ms": 251,
+      "detail": "입력 완료 (combobox \"상태\" ← 배송중)",
+      "code": ""
+    },
+    {
+      "idx": 6,
+      "action": "click",
+      "target": "button \"조회\" uid=1_34",
+      "status": "ok",
+      "ms": 370,
+      "detail": "클릭 완료 (button \"조회\")",
+      "code": ""
+    },
+    {
+      "idx": 7,
+      "action": "wait_text",
+      "target": "총 1건",
+      "status": "ok",
+      "ms": 126,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 8,
+      "action": "text",
+      "target": "#summary",
+      "status": "ok",
+      "ms": 105,
+      "detail": "summary = 총 1건",
+      "code": ""
+    },
+    {
+      "idx": 9,
+      "action": "extract_table",
+      "target": "#orders",
+      "status": "ok",
+      "ms": 135,
+      "detail": "1행 추출 (#orders)",
+      "code": ""
+    },
+    {
+      "idx": 10,
+      "action": "assert",
+      "target": "rows_eq:orders",
+      "status": "ok",
+      "ms": 0,
+      "detail": "판정 통과 (rows_eq)",
+      "code": ""
+    },
+    {
+      "idx": 11,
+      "action": "assert",
+      "target": "field_all_eq:orders.상태",
+      "status": "ok",
+      "ms": 0,
+      "detail": "판정 통과 (field_all_eq)",
+      "code": ""
+    },
+    {
+      "idx": 12,
+      "action": "assert",
+      "target": "text_contains:who",
+      "status": "ok",
+      "ms": 0,
+      "detail": "판정 통과 (text_contains)",
+      "code": ""
+    },
+    {
+      "idx": 13,
+      "action": "screenshot",
+      "target": "secure_orders (full_page)",
+      "status": "ok",
+      "ms": 68,
+      "detail": "증빙 저장 (secure_orders)",
+      "code": ""
+    }
+  ],
+  "tables": {
+    "orders": {
+      "count": 2,
+      "rows": [
+        [
+          "주문번호",
+          "고객",
+          "상태",
+          "금액",
+          "일자",
+          "작업"
+        ],
+        [
+          "20261130-0001",
+          "가온상회",
+          "배송중",
+          "31,000원",
+          "2026-11-30",
+          "삭제"
+        ]
+      ]
+    }
+  },
+  "texts": {
+    "who": "로그인 사용자: aiget-demo · 로그아웃",
+    "summary": "총 1건"
+  },
+  "assertions": [
+    {
+      "kind": "rows_eq",
+      "name": "orders",
+      "expected": 1,
+      "observed": 1,
+      "ok": true
+    },
+    {
+      "kind": "field_all_eq",
+      "name": "orders.상태",
+      "expected": "배송중",
+      "observed": [
+        "배송중"
+      ],
+      "ok": true
+    },
+    {
+      "kind": "text_contains",
+      "name": "who",
+      "expected": "로그인 사용자",
+      "observed": "로그인 사용자: aiget-demo · 로그아웃",
+      "ok": true
+    }
+  ],
+  "evidence": [
+    {
+      "label": "secure_orders",
+      "attempt": 1,
+      "file": "evidence/01_secure_orders.png",
+      "bytes": 45867,
+      "sha256": "3d95c38abae317c843321e50b35a9de10d99acc6a3b1b99892e2bb4a037f84bd"
+    }
+  ],
+  "failures": [],
+  "mcp": {
+    "calls": 20,
+    "errors": 0,
+    "total_ms": 2435,
+    "server_startup": {
+      "spawn_s": 0.007,
+      "init_s": 1.04,
+      "tools_list_s": 0.015,
+      "charged": true
+    },
+    "server": {
+      "name": "chrome_devtools",
+      "title": "Chrome DevTools MCP server",
+      "version": "1.14.0"
+    },
+    "violations": [],
+    "protocol": "2025-06-18"
+  },
+  "env": {
+    "page_id": 1,
+    "viewport": "1280x720",
+    "isolated_profile": false,
+    "profile_dir": "/tmp/webops-e2e-profile-f_1xhtq4",
+    "allowed_patterns": [
+      "http://127.0.0.1:*/*"
+    ],
+    "blocked_patterns": [],
+    "allow_destructive": false,
+    "attempt": 1,
+    "retry": {
+      "max_attempts": 1,
+      "backoff_ms": 500,
+      "max_backoff_ms": 4000
+    },
+    "node": "/workspace/.tools/node/bin/node",
+    "chrome": "/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "out_dir": "/workspace/demos/aiget-webops-mcp/runs/e2e_20261201-153640/session_profile_reuse",
+  "session": {
+    "source": "profile",
+    "mode": "profile",
+    "path": null,
+    "profile_dir": "/tmp/webops-e2e-profile-f_1xhtq4",
+    "fingerprint": null,
+    "file_mode": null,
+    "cookies": [],
+    "cookie_count": 0,
+    "http_only_count": 0,
+    "origins": [],
+    "warnings": [],
+    "applied": true,
+    "verified": [],
+    "skipped": [],
+    "missing": [],
+    "note": "프로필 디렉터리를 브라우저가 직접 열었다 — 쿠키는 브라우저 저장소에 있다(HttpOnly 포함)",
+    "visible_cookies": [
+      "aiget_demo_session"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "ok",
+      "total_ms": 2484,
+      "steps": 13,
+      "steps_ok": 13,
+      "codes": [],
+      "first_failure": ""
+    }
+  ],
+  "recovered": false
+}

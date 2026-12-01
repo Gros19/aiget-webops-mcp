@@ -1,0 +1,22 @@
+{
+  "id": "session_login",
+  "title": "세션 준비(로그인 1회) — 프로필에 세션 저장",
+  "purpose": "브라우저 프로필에 로그인 세션을 심는다. 계정·비밀번호는 시나리오에 없고, WEBOPS_VARS 환경변수(JSON) 또는 --var 로 실행 시점에 넣는다. 이렇게 만든 프로필을 --session-profile 로 넘기면 다음 프로세스는 로그인 없이 시작한다(HttpOnly 쿠키 포함).",
+  "allow_hosts": ["127.0.0.1", "localhost"],
+  "seeds_session": true,
+  "allow_login_wall": true,
+  "vars": {
+    "next": "/admin/secure/orders"
+  },
+  "steps": [
+    {"action": "goto", "url": "{base}/login?next={next}"},
+    {"action": "wait_text", "text": ["관리자 페이지는 로그인이 필요합니다"], "timeout_ms": 8000},
+    {"action": "fill", "target": {"role": "textbox", "name": "아이디"}, "value": "{user}"},
+    {"action": "fill", "target": {"role": "textbox", "name": "비밀번호"}, "value": "{pass}"},
+    {"action": "click", "target": {"role": "button", "name": "로그인", "exact": true}},
+    {"action": "wait_text", "text": ["주문 관리"], "timeout_ms": 8000},
+    {"action": "text", "selector": "#session-user", "name": "who"},
+    {"action": "assert", "kind": "text_contains", "name": "who", "value": "로그인 사용자"},
+    {"action": "screenshot", "label": "logged_in"}
+  ]
+}

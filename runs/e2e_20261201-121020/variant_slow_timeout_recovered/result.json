@@ -1,0 +1,95 @@
+{
+  "recipe": "variant_slow_timeout_recovered",
+  "title": "[음성대조] 지연 페이지 + 짧은 대기 (변형)",
+  "recipe_file": "/workspace/demos/aiget-webops-mcp/runs/e2e_20261201-121020/recipes/variant_slow_timeout_recovered.json",
+  "base_url": "http://127.0.0.1:8850",
+  "started_at": "2026-12-01 12:10:44",
+  "total_ms": 3130,
+  "status": "ok",
+  "page": {
+    "url": "http://127.0.0.1:8850/slow?delay=2500",
+    "title": "지연 페이지"
+  },
+  "steps": [
+    {
+      "idx": 1,
+      "action": "goto",
+      "target": "http://127.0.0.1:8850/slow?delay=2500",
+      "status": "ok",
+      "ms": 259,
+      "detail": "http://127.0.0.1:8850/slow?delay=2500 · 지연 페이지",
+      "code": ""
+    },
+    {
+      "idx": 2,
+      "action": "wait_text",
+      "target": "집계 완료",
+      "status": "ok",
+      "ms": 2396,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 3,
+      "action": "extract_table",
+      "target": "#settle",
+      "status": "ok",
+      "ms": 131,
+      "detail": "2행 추출 (#settle)",
+      "code": ""
+    }
+  ],
+  "tables": {
+    "settle": {
+      "count": 3,
+      "rows": [
+        [
+          "구분",
+          "건수"
+        ],
+        [
+          "정상",
+          "128"
+        ],
+        [
+          "보류",
+          "4"
+        ]
+      ]
+    }
+  },
+  "texts": {},
+  "assertions": [],
+  "evidence": [],
+  "failures": [],
+  "mcp": {
+    "calls": 6,
+    "errors": 0,
+    "total_ms": 3104,
+    "server_startup": {
+      "spawn_s": 0.006,
+      "init_s": 0.912,
+      "tools_list_s": 0.012
+    },
+    "server": {
+      "name": "chrome_devtools",
+      "title": "Chrome DevTools MCP server",
+      "version": "1.14.0"
+    },
+    "violations": [],
+    "protocol": "2025-06-18"
+  },
+  "env": {
+    "page_id": 1,
+    "viewport": "1280x720",
+    "isolated_profile": true,
+    "allowed_patterns": [
+      "http://127.0.0.1:*/*"
+    ],
+    "blocked_patterns": [],
+    "allow_destructive": false,
+    "node": "/workspace/.tools/node/bin/node",
+    "chrome": "/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "out_dir": "/workspace/demos/aiget-webops-mcp/runs/e2e_20261201-121020/variant_slow_timeout_recovered"
+}

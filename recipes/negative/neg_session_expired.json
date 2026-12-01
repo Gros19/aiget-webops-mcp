@@ -1,0 +1,14 @@
+{
+  "id": "neg_session_expired",
+  "title": "[음성대조] 만료·위조 세션 쿠키로 보호 페이지 접근",
+  "negative": true,
+  "expect_failure": "login_required",
+  "note": "쿠키 주입 자체는 성공하지만 서버가 모르는 토큰이라 로그인 벽으로 되돌려진다. '쿠키를 넣었다'와 '세션이 유효하다'가 다르다는 것을 보여주는 대조군이다. 세션 만료 시 재주입이 답이며, 재주입해도 만료된 토큰이면 결과는 같다.",
+  "allow_hosts": ["127.0.0.1", "localhost"],
+  "requires_session": true,
+  "steps": [
+    {"action": "goto", "url": "{base}/admin/secure/orders"},
+    {"action": "wait_text", "text": ["주문 관리"], "timeout_ms": 3000},
+    {"action": "extract_table", "selector": "#orders", "name": "orders"}
+  ]
+}

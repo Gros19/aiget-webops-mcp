@@ -1,0 +1,145 @@
+{
+  "recipe": "public_page_check",
+  "title": "공개 테스트 페이지에서 폼 입력·HTTP 확인",
+  "recipe_file": "recipes/public_page_check.json",
+  "base_url": "https://httpbin.org",
+  "started_at": "2026-12-01 12:10:31",
+  "total_ms": 1963,
+  "status": "ok",
+  "page": {
+    "url": "https://httpbin.org/forms/post",
+    "title": ""
+  },
+  "steps": [
+    {
+      "idx": 1,
+      "action": "goto",
+      "target": "https://httpbin.org/forms/post",
+      "status": "ok",
+      "ms": 538,
+      "detail": "https://httpbin.org/forms/post · ",
+      "code": ""
+    },
+    {
+      "idx": 2,
+      "action": "wait_text",
+      "target": "Customer name",
+      "status": "ok",
+      "ms": 150,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 3,
+      "action": "fill",
+      "target": "textbox \"Customer name:\" uid=1_3",
+      "status": "ok",
+      "ms": 263,
+      "detail": "입력 완료 (textbox \"Customer name:\" ← aiget-check)",
+      "code": ""
+    },
+    {
+      "idx": 4,
+      "action": "fill",
+      "target": "textbox \"Telephone:\" uid=1_5",
+      "status": "ok",
+      "ms": 250,
+      "detail": "입력 완료 (textbox \"Telephone:\" ← 010-0000-0000)",
+      "code": ""
+    },
+    {
+      "idx": 5,
+      "action": "screenshot",
+      "target": "form_filled",
+      "status": "ok",
+      "ms": 51,
+      "detail": "증빙 저장 (form_filled)",
+      "code": ""
+    },
+    {
+      "idx": 6,
+      "action": "text",
+      "target": "body",
+      "status": "ok",
+      "ms": 107,
+      "detail": "body = Customer name: Telephone: E-mail address: Pizza Size Small Medium Large Pizza Toppings Bacon Extra Cheese Onion Mushroom",
+      "code": ""
+    },
+    {
+      "idx": 7,
+      "action": "assert",
+      "target": "text_contains:body",
+      "status": "ok",
+      "ms": 0,
+      "detail": "판정 통과 (text_contains)",
+      "code": ""
+    },
+    {
+      "idx": 8,
+      "action": "http_check",
+      "target": "https://httpbin.org/status/200",
+      "status": "ok",
+      "ms": 230,
+      "detail": "HTTP 200 · 230ms · 0B",
+      "code": ""
+    }
+  ],
+  "tables": {},
+  "texts": {
+    "body": "Customer name: Telephone: E-mail address: Pizza Size Small Medium Large Pizza Toppings Bacon Extra Cheese Onion Mushroom Preferred delivery time: Delivery instructions: Submit order",
+    "http": {
+      "url": "https://httpbin.org/status/200",
+      "status": 200,
+      "ms": 230,
+      "bytes": 0
+    }
+  },
+  "assertions": [
+    {
+      "kind": "text_contains",
+      "name": "body",
+      "expected": "Customer name",
+      "observed": "Customer name: Telephone: E-mail address: Pizza Size Small Medium Large Pizza Toppings Bacon Extra Cheese Onion Mushroom Preferred delivery time: Delivery instructions: Submit order",
+      "ok": true
+    }
+  ],
+  "evidence": [
+    {
+      "label": "form_filled",
+      "file": "evidence/01_form_filled.png",
+      "bytes": 40667,
+      "sha256": "a7c922fce4e2be043752014a5aa68caf71ce8cb03fd2a32177e4ec4b57bdf5b8"
+    }
+  ],
+  "failures": [],
+  "mcp": {
+    "calls": 11,
+    "errors": 0,
+    "total_ms": 1715,
+    "server_startup": {
+      "spawn_s": 0.006,
+      "init_s": 1.03,
+      "tools_list_s": 0.011
+    },
+    "server": {
+      "name": "chrome_devtools",
+      "title": "Chrome DevTools MCP server",
+      "version": "1.14.0"
+    },
+    "violations": [],
+    "protocol": "2025-06-18"
+  },
+  "env": {
+    "page_id": 1,
+    "viewport": "1280x720",
+    "isolated_profile": true,
+    "allowed_patterns": [
+      "https://httpbin.org:*/*"
+    ],
+    "blocked_patterns": [],
+    "allow_destructive": false,
+    "node": "/workspace/.tools/node/bin/node",
+    "chrome": "/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "out_dir": "/workspace/demos/aiget-webops-mcp/runs/e2e_20261201-121020/public_page_check"
+}

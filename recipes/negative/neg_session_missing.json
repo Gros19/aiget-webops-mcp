@@ -1,0 +1,13 @@
+{
+  "id": "neg_session_missing",
+  "title": "[음성대조] 세션 미주입으로 보호 페이지 접근",
+  "negative": true,
+  "expect_failure": "login_required",
+  "note": "로그인 쿠키를 넣지 않고 /admin/secure/orders 로 이동한다. 러너는 화면을 조작하지 않고 login_required 로 분류해 멈춘다. 같은 시나리오에 세션을 주입하면(session_admin_lookup) 성공한다.",
+  "allow_hosts": ["127.0.0.1", "localhost"],
+  "steps": [
+    {"action": "goto", "url": "{base}/admin/secure/orders"},
+    {"action": "wait_text", "text": ["주문 관리"], "timeout_ms": 3000},
+    {"action": "extract_table", "selector": "#orders", "name": "orders"}
+  ]
+}

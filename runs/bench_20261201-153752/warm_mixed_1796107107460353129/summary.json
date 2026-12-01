@@ -1,0 +1,47 @@
+{
+  "runs": [
+    {
+      "recipe": "admin_order_lookup",
+      "status": "ok",
+      "total_ms": 2299,
+      "steps": 13,
+      "mcp_calls": 18,
+      "attempts": 1,
+      "startup_charged": true,
+      "session_mode": null,
+      "failures": [],
+      "out": "/workspace/demos/aiget-webops-mcp/runs/bench_20261201-153752/warm_mixed_1796107107460353129/admin_order_lookup"
+    },
+    {
+      "recipe": "post_publish_verify",
+      "status": "ok",
+      "total_ms": 2062,
+      "steps": 14,
+      "mcp_calls": 22,
+      "attempts": 1,
+      "startup_charged": false,
+      "session_mode": null,
+      "failures": [],
+      "out": "/workspace/demos/aiget-webops-mcp/runs/bench_20261201-153752/warm_mixed_1796107107460353129/post_publish_verify"
+    },
+    {
+      "recipe": "table_to_json",
+      "status": "ok",
+      "total_ms": 791,
+      "steps": 10,
+      "mcp_calls": 9,
+      "attempts": 1,
+      "startup_charged": false,
+      "session_mode": null,
+      "failures": [],
+      "out": "/workspace/demos/aiget-webops-mcp/runs/bench_20261201-153752/warm_mixed_1796107107460353129/table_to_json"
+    }
+  ],
+  "ok_count": 3,
+  "total": 3,
+  "reuse_server": true,
+  "server_runs_served": 3,
+  "allow_patterns": [
+    "http://127.0.0.1:*/*"
+  ]
+}

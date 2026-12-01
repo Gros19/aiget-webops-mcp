@@ -1,0 +1,99 @@
+{
+  "recipe": "flaky_settle_retry",
+  "title": "일시 오류(503) 페이지 — 재시도로 복구",
+  "recipe_file": "",
+  "base_url": "http://127.0.0.1:38317",
+  "started_at": "2026-12-01 15:37:26",
+  "total_ms": 2735,
+  "status": "failed",
+  "page": {
+    "url": "http://127.0.0.1:38317/flaky?key=no-retry&fail=1",
+    "title": "일시 오류"
+  },
+  "steps": [
+    {
+      "idx": 1,
+      "action": "goto",
+      "target": "http://127.0.0.1:38317/flaky?key=no-retry&fail=1",
+      "status": "ok",
+      "ms": 269,
+      "detail": "http://127.0.0.1:38317/flaky?key=no-retry&fail=1 · 일시 오류",
+      "code": ""
+    },
+    {
+      "idx": 2,
+      "action": "wait_text",
+      "target": "집계 완료",
+      "status": "failed",
+      "ms": 2007,
+      "detail": "wait_for: Error: Timed out after waiting 2000ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize whitespace. Try a shorter distinctive substring.",
+      "code": "timeout"
+    }
+  ],
+  "tables": {},
+  "texts": {},
+  "assertions": [],
+  "evidence": [],
+  "failures": [
+    {
+      "code": "timeout",
+      "step": 2,
+      "action": "wait_text",
+      "message": "wait_for: Error: Timed out after waiting 2000ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize whitespace. Try a shorter distinctive substring."
+    }
+  ],
+  "mcp": {
+    "calls": 4,
+    "errors": 1,
+    "total_ms": 2734,
+    "server_startup": {
+      "spawn_s": 0.008,
+      "init_s": 1.184,
+      "tools_list_s": 0.013,
+      "charged": true
+    },
+    "server": {
+      "name": "chrome_devtools",
+      "title": "Chrome DevTools MCP server",
+      "version": "1.14.0"
+    },
+    "violations": [],
+    "protocol": "2025-06-18"
+  },
+  "env": {
+    "page_id": 1,
+    "viewport": "1280x720",
+    "isolated_profile": true,
+    "profile_dir": null,
+    "allowed_patterns": [
+      "http://127.0.0.1:*/*"
+    ],
+    "blocked_patterns": [],
+    "allow_destructive": false,
+    "attempt": 1,
+    "retry": {
+      "max_attempts": 1,
+      "backoff_ms": 500,
+      "max_backoff_ms": 4000
+    },
+    "node": "/workspace/.tools/node/bin/node",
+    "chrome": "/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "out_dir": "/workspace/demos/aiget-webops-mcp/runs/e2e_20261201-153640/flaky_no_retry",
+  "session": {},
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "total_ms": 2735,
+      "steps": 2,
+      "steps_ok": 1,
+      "codes": [
+        "timeout"
+      ],
+      "first_failure": "wait_for: Error: Timed out after waiting 2000ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize whitespace. Try a ",
+      "retry_decision": "중단(max_attempts)"
+    }
+  ],
+  "recovered": false
+}

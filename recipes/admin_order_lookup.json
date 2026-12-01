@@ -1,0 +1,26 @@
+{
+  "id": "admin_order_lookup",
+  "title": "관리자 주문 조회 → CSV",
+  "purpose": "관리자 페이지에서 주문번호·상태로 조회하고, 결과 표를 CSV·JSON 으로 떨군다. 매일 손으로 하던 반복 조회를 대체한다.",
+  "allow_hosts": ["127.0.0.1", "localhost"],
+  "vars": {
+    "order_id": "20261130",
+    "status": "배송중",
+    "layout": "std"
+  },
+  "steps": [
+    {"action": "goto", "url": "{base}/admin/orders?layout={layout}"},
+    {"action": "wait_text", "text": ["주문 관리"], "timeout_ms": 8000},
+    {"action": "fill", "target": {"role": "textbox", "name": "주문번호"}, "value": "{order_id}"},
+    {"action": "fill", "target": {"role": "combobox", "name": "상태"}, "value": "{status}"},
+    {"action": "click", "target": {"role": "button", "name": "조회", "exact": true}},
+    {"action": "wait_text", "text": ["총 1건"], "timeout_ms": 5000},
+    {"action": "text", "selector": "#summary", "name": "summary"},
+    {"action": "screenshot", "label": "after_search"},
+    {"action": "extract_table", "selector": "#orders", "name": "orders"},
+    {"action": "assert", "kind": "rows_eq", "name": "orders", "value": 1},
+    {"action": "assert", "kind": "field_all_eq", "table": "orders", "field": "상태", "value": "배송중"},
+    {"action": "assert", "kind": "text_contains", "name": "summary", "value": "총 1건"},
+    {"action": "screenshot", "label": "final", "full_page": true}
+  ]
+}

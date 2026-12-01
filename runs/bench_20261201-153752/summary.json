@@ -1,0 +1,371 @@
+{
+  "measured_at": "2026-12-01 15:38:42",
+  "base_url": "http://127.0.0.1:35635",
+  "run_dir": "runs/bench_20261201-153752",
+  "rounds": 2,
+  "arms": [
+    {
+      "arm": "cold",
+      "wall_s": 10.158,
+      "runs": [
+        {
+          "recipe": "admin_order_lookup",
+          "status": "ok",
+          "total_ms": 2225,
+          "mcp_calls": 18,
+          "startup": {
+            "spawn_s": 0.012,
+            "init_s": 1.17,
+            "tools_list_s": 0.013,
+            "charged": true
+          },
+          "fixed_ms": 1195
+        },
+        {
+          "recipe": "table_to_json",
+          "status": "ok",
+          "total_ms": 1235,
+          "mcp_calls": 9,
+          "startup": {
+            "spawn_s": 0.007,
+            "init_s": 1.055,
+            "tools_list_s": 0.013,
+            "charged": true
+          },
+          "fixed_ms": 1075
+        },
+        {
+          "recipe": "post_publish_verify",
+          "status": "ok",
+          "total_ms": 2605,
+          "mcp_calls": 22,
+          "startup": {
+            "spawn_s": 0.008,
+            "init_s": 0.948,
+            "tools_list_s": 0.013,
+            "charged": true
+          },
+          "fixed_ms": 969
+        }
+      ]
+    },
+    {
+      "arm": "warm_mixed",
+      "wall_s": 6.977,
+      "runs": [
+        {
+          "recipe": "admin_order_lookup",
+          "status": "ok",
+          "total_ms": 2236,
+          "mcp_calls": 18,
+          "startup": {
+            "spawn_s": 0.007,
+            "init_s": 0.985,
+            "tools_list_s": 0.018,
+            "charged": true
+          },
+          "fixed_ms": 1010
+        },
+        {
+          "recipe": "post_publish_verify",
+          "status": "ok",
+          "total_ms": 2038,
+          "mcp_calls": 22,
+          "startup": {
+            "charged": false,
+            "reused": true
+          },
+          "fixed_ms": 0
+        },
+        {
+          "recipe": "table_to_json",
+          "status": "ok",
+          "total_ms": 800,
+          "mcp_calls": 9,
+          "startup": {
+            "charged": false,
+            "reused": true
+          },
+          "fixed_ms": 0
+        }
+      ],
+      "server_runs_served": 3,
+      "exit_code": 0
+    },
+    {
+      "arm": "warm_repeat",
+      "wall_s": 7.66,
+      "runs": [
+        {
+          "recipe": "admin_order_lookup",
+          "status": "ok",
+          "total_ms": 2209,
+          "mcp_calls": 18,
+          "startup": {
+            "spawn_s": 0.006,
+            "init_s": 1.04,
+            "tools_list_s": 0.017,
+            "charged": true
+          },
+          "fixed_ms": 1063
+        },
+        {
+          "recipe": "admin_order_lookup",
+          "status": "ok",
+          "total_ms": 1739,
+          "mcp_calls": 18,
+          "startup": {
+            "charged": false,
+            "reused": true
+          },
+          "fixed_ms": 0
+        },
+        {
+          "recipe": "admin_order_lookup",
+          "status": "ok",
+          "total_ms": 1705,
+          "mcp_calls": 18,
+          "startup": {
+            "charged": false,
+            "reused": true
+          },
+          "fixed_ms": 0
+        }
+      ],
+      "server_runs_served": 3,
+      "exit_code": 0
+    },
+    {
+      "arm": "cold",
+      "wall_s": 10.055,
+      "runs": [
+        {
+          "recipe": "admin_order_lookup",
+          "status": "ok",
+          "total_ms": 2159,
+          "mcp_calls": 18,
+          "startup": {
+            "spawn_s": 0.007,
+            "init_s": 1.075,
+            "tools_list_s": 0.012,
+            "charged": true
+          },
+          "fixed_ms": 1094
+        },
+        {
+          "recipe": "table_to_json",
+          "status": "ok",
+          "total_ms": 1196,
+          "mcp_calls": 9,
+          "startup": {
+            "spawn_s": 0.006,
+            "init_s": 1.049,
+            "tools_list_s": 0.012,
+            "charged": true
+          },
+          "fixed_ms": 1067
+        },
+        {
+          "recipe": "post_publish_verify",
+          "status": "ok",
+          "total_ms": 2556,
+          "mcp_calls": 22,
+          "startup": {
+            "spawn_s": 0.009,
+            "init_s": 1.064,
+            "tools_list_s": 0.012,
+            "charged": true
+          },
+          "fixed_ms": 1085
+        }
+      ]
+    },
+    {
+      "arm": "warm_mixed",
+      "wall_s": 7.261,
+      "runs": [
+        {
+          "recipe": "admin_order_lookup",
+          "status": "ok",
+          "total_ms": 2299,
+          "mcp_calls": 18,
+          "startup": {
+            "spawn_s": 0.007,
+            "init_s": 1.201,
+            "tools_list_s": 0.016,
+            "charged": true
+          },
+          "fixed_ms": 1224
+        },
+        {
+          "recipe": "post_publish_verify",
+          "status": "ok",
+          "total_ms": 2062,
+          "mcp_calls": 22,
+          "startup": {
+            "charged": false,
+            "reused": true
+          },
+          "fixed_ms": 0
+        },
+        {
+          "recipe": "table_to_json",
+          "status": "ok",
+          "total_ms": 791,
+          "mcp_calls": 9,
+          "startup": {
+            "charged": false,
+            "reused": true
+          },
+          "fixed_ms": 0
+        }
+      ],
+      "server_runs_served": 3,
+      "exit_code": 0
+    },
+    {
+      "arm": "warm_repeat",
+      "wall_s": 7.7,
+      "runs": [
+        {
+          "recipe": "admin_order_lookup",
+          "status": "ok",
+          "total_ms": 2208,
+          "mcp_calls": 18,
+          "startup": {
+            "spawn_s": 0.006,
+            "init_s": 1.149,
+            "tools_list_s": 0.022,
+            "charged": true
+          },
+          "fixed_ms": 1177
+        },
+        {
+          "recipe": "admin_order_lookup",
+          "status": "ok",
+          "total_ms": 1694,
+          "mcp_calls": 18,
+          "startup": {
+            "charged": false,
+            "reused": true
+          },
+          "fixed_ms": 0
+        },
+        {
+          "recipe": "admin_order_lookup",
+          "status": "ok",
+          "total_ms": 1730,
+          "mcp_calls": 18,
+          "startup": {
+            "charged": false,
+            "reused": true
+          },
+          "fixed_ms": 0
+        }
+      ],
+      "server_runs_served": 3,
+      "exit_code": 0
+    }
+  ],
+  "mixed_recipes": [
+    "admin_order_lookup",
+    "table_to_json",
+    "post_publish_verify"
+  ],
+  "cold": {
+    "wall_s": [
+      10.158,
+      10.055
+    ],
+    "fixed_ms_per_run": [
+      [
+        1195,
+        1075,
+        969
+      ],
+      [
+        1094,
+        1067,
+        1085
+      ]
+    ],
+    "runner_ms": [
+      [
+        2225,
+        1235,
+        2605
+      ],
+      [
+        2159,
+        1196,
+        2556
+      ]
+    ]
+  },
+  "warm_mixed": {
+    "wall_s": [
+      6.977,
+      7.261
+    ],
+    "fixed_ms_per_run": [
+      [
+        1010,
+        0,
+        0
+      ],
+      [
+        1224,
+        0,
+        0
+      ]
+    ],
+    "runner_ms": [
+      [
+        2236,
+        2038,
+        800
+      ],
+      [
+        2299,
+        2062,
+        791
+      ]
+    ]
+  },
+  "warm_repeat": {
+    "wall_s": [
+      7.66,
+      7.7
+    ],
+    "fixed_ms_per_run": [
+      [
+        1063,
+        0,
+        0
+      ],
+      [
+        1177,
+        0,
+        0
+      ]
+    ],
+    "runner_ms": [
+      [
+        2209,
+        1739,
+        1705
+      ],
+      [
+        2208,
+        1694,
+        1730
+      ]
+    ]
+  },
+  "mean": {
+    "cold_wall_s": 10.107,
+    "warm_mixed_wall_s": 7.119,
+    "cold_fixed_ms_mean": 1080.8,
+    "warm_fixed_ms_total": 1117.0
+  }
+}

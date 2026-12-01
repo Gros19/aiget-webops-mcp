@@ -1,0 +1,18 @@
+{
+  "id": "table_to_json",
+  "title": "리포트 페이지 표 2개 → JSON/CSV",
+  "purpose": "월별 매출·채널 성과 표를 한 번에 긁어 JSON·CSV 로 만든다. 엑셀 복사·붙여넣기 대체.",
+  "allow_hosts": ["127.0.0.1", "localhost"],
+  "steps": [
+    {"action": "goto", "url": "{base}/report"},
+    {"action": "wait_text", "text": ["월간 리포트"], "timeout_ms": 8000},
+    {"action": "extract_table", "selector": "#sales", "name": "sales"},
+    {"action": "extract_table", "selector": "#channels", "name": "channels"},
+    {"action": "assert", "kind": "rows_eq", "name": "sales", "value": 4},
+    {"action": "assert", "kind": "rows_eq", "name": "channels", "value": 4},
+    {"action": "assert", "kind": "field_any_eq", "table": "sales", "field": "월", "value": "2026-11"},
+    {"action": "text", "selector": "#note", "name": "note"},
+    {"action": "assert", "kind": "text_contains", "name": "note", "value": "부가세 제외"},
+    {"action": "screenshot", "label": "report", "full_page": true}
+  ]
+}

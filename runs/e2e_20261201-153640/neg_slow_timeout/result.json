@@ -1,0 +1,99 @@
+{
+  "recipe": "neg_slow_timeout",
+  "title": "[음성대조] 지연 페이지 + 짧은 대기",
+  "recipe_file": "",
+  "base_url": "http://127.0.0.1:38317",
+  "started_at": "2026-12-01 15:37:01",
+  "total_ms": 1316,
+  "status": "failed",
+  "page": {
+    "url": "http://127.0.0.1:38317/slow?delay=2500",
+    "title": "지연 페이지"
+  },
+  "steps": [
+    {
+      "idx": 1,
+      "action": "goto",
+      "target": "http://127.0.0.1:38317/slow?delay=2500",
+      "status": "ok",
+      "ms": 251,
+      "detail": "http://127.0.0.1:38317/slow?delay=2500 · 지연 페이지",
+      "code": ""
+    },
+    {
+      "idx": 2,
+      "action": "wait_text",
+      "target": "집계 완료",
+      "status": "failed",
+      "ms": 706,
+      "detail": "wait_for: Error: Timed out after waiting 700ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize whitespace. Try a shorter distinctive substring.",
+      "code": "timeout"
+    }
+  ],
+  "tables": {},
+  "texts": {},
+  "assertions": [],
+  "evidence": [],
+  "failures": [
+    {
+      "code": "timeout",
+      "step": 2,
+      "action": "wait_text",
+      "message": "wait_for: Error: Timed out after waiting 700ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize whitespace. Try a shorter distinctive substring."
+    }
+  ],
+  "mcp": {
+    "calls": 4,
+    "errors": 1,
+    "total_ms": 1316,
+    "server_startup": {
+      "spawn_s": 0.006,
+      "init_s": 0.95,
+      "tools_list_s": 0.011,
+      "charged": true
+    },
+    "server": {
+      "name": "chrome_devtools",
+      "title": "Chrome DevTools MCP server",
+      "version": "1.14.0"
+    },
+    "violations": [],
+    "protocol": "2025-06-18"
+  },
+  "env": {
+    "page_id": 1,
+    "viewport": "1280x720",
+    "isolated_profile": true,
+    "profile_dir": null,
+    "allowed_patterns": [
+      "http://127.0.0.1:*/*"
+    ],
+    "blocked_patterns": [],
+    "allow_destructive": false,
+    "attempt": 1,
+    "retry": {
+      "max_attempts": 1,
+      "backoff_ms": 500,
+      "max_backoff_ms": 4000
+    },
+    "node": "/workspace/.tools/node/bin/node",
+    "chrome": "/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "out_dir": "/workspace/demos/aiget-webops-mcp/runs/e2e_20261201-153640/neg_slow_timeout",
+  "session": {},
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "total_ms": 1316,
+      "steps": 2,
+      "steps_ok": 1,
+      "codes": [
+        "timeout"
+      ],
+      "first_failure": "wait_for: Error: Timed out after waiting 700ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize whitespace. Try a s",
+      "retry_decision": "중단(max_attempts)"
+    }
+  ],
+  "recovered": false
+}

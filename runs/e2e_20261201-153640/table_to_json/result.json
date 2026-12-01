@@ -1,0 +1,266 @@
+{
+  "recipe": "table_to_json",
+  "title": "리포트 페이지 표 2개 → JSON/CSV",
+  "recipe_file": "",
+  "base_url": "http://127.0.0.1:38317",
+  "started_at": "2026-12-01 15:36:49",
+  "total_ms": 1348,
+  "status": "ok",
+  "page": {
+    "url": "http://127.0.0.1:38317/report",
+    "title": "리포트 · aiget 데모"
+  },
+  "steps": [
+    {
+      "idx": 1,
+      "action": "goto",
+      "target": "http://127.0.0.1:38317/report",
+      "status": "ok",
+      "ms": 274,
+      "detail": "http://127.0.0.1:38317/report · 리포트 · aiget 데모",
+      "code": ""
+    },
+    {
+      "idx": 2,
+      "action": "wait_text",
+      "target": "월간 리포트",
+      "status": "ok",
+      "ms": 158,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 3,
+      "action": "extract_table",
+      "target": "#sales",
+      "status": "ok",
+      "ms": 133,
+      "detail": "4행 추출 (#sales)",
+      "code": ""
+    },
+    {
+      "idx": 4,
+      "action": "extract_table",
+      "target": "#channels",
+      "status": "ok",
+      "ms": 133,
+      "detail": "4행 추출 (#channels)",
+      "code": ""
+    },
+    {
+      "idx": 5,
+      "action": "assert",
+      "target": "rows_eq:sales",
+      "status": "ok",
+      "ms": 0,
+      "detail": "판정 통과 (rows_eq)",
+      "code": ""
+    },
+    {
+      "idx": 6,
+      "action": "assert",
+      "target": "rows_eq:channels",
+      "status": "ok",
+      "ms": 0,
+      "detail": "판정 통과 (rows_eq)",
+      "code": ""
+    },
+    {
+      "idx": 7,
+      "action": "assert",
+      "target": "field_any_eq:sales.월",
+      "status": "ok",
+      "ms": 0,
+      "detail": "판정 통과 (field_any_eq)",
+      "code": ""
+    },
+    {
+      "idx": 8,
+      "action": "text",
+      "target": "#note",
+      "status": "ok",
+      "ms": 105,
+      "detail": "note = 집계 기준: 2026-11-30 마감, 부가세 제외",
+      "code": ""
+    },
+    {
+      "idx": 9,
+      "action": "assert",
+      "target": "text_contains:note",
+      "status": "ok",
+      "ms": 0,
+      "detail": "판정 통과 (text_contains)",
+      "code": ""
+    },
+    {
+      "idx": 10,
+      "action": "screenshot",
+      "target": "report (full_page)",
+      "status": "ok",
+      "ms": 60,
+      "detail": "증빙 저장 (report)",
+      "code": ""
+    }
+  ],
+  "tables": {
+    "sales": {
+      "count": 5,
+      "rows": [
+        [
+          "월",
+          "매출",
+          "주문수"
+        ],
+        [
+          "2026-08",
+          "4,120,000원",
+          "318"
+        ],
+        [
+          "2026-09",
+          "5,230,000원",
+          "402"
+        ],
+        [
+          "2026-10",
+          "4,860,000원",
+          "377"
+        ],
+        [
+          "2026-11",
+          "6,310,000원",
+          "455"
+        ]
+      ]
+    },
+    "channels": {
+      "count": 5,
+      "rows": [
+        [
+          "채널",
+          "전환율",
+          "매출"
+        ],
+        [
+          "검색",
+          "41.5%",
+          "2,610,000원"
+        ],
+        [
+          "직접",
+          "23.8%",
+          "1,502,000원"
+        ],
+        [
+          "SNS",
+          "19.3%",
+          "1,218,000원"
+        ],
+        [
+          "제휴",
+          "15.4%",
+          "980,000원"
+        ]
+      ]
+    }
+  },
+  "texts": {
+    "note": "집계 기준: 2026-11-30 마감, 부가세 제외"
+  },
+  "assertions": [
+    {
+      "kind": "rows_eq",
+      "name": "sales",
+      "expected": 4,
+      "observed": 4,
+      "ok": true
+    },
+    {
+      "kind": "rows_eq",
+      "name": "channels",
+      "expected": 4,
+      "observed": 4,
+      "ok": true
+    },
+    {
+      "kind": "field_any_eq",
+      "name": "sales.월",
+      "expected": "2026-11",
+      "observed": [
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "ok": true
+    },
+    {
+      "kind": "text_contains",
+      "name": "note",
+      "expected": "부가세 제외",
+      "observed": "집계 기준: 2026-11-30 마감, 부가세 제외",
+      "ok": true
+    }
+  ],
+  "evidence": [
+    {
+      "label": "report",
+      "attempt": 1,
+      "file": "evidence/01_report.png",
+      "bytes": 54877,
+      "sha256": "02d3b53764e364cb48b6e81e5addc50146fe759dfcfbd75cc43be268dd8ce9b6"
+    }
+  ],
+  "failures": [],
+  "mcp": {
+    "calls": 9,
+    "errors": 0,
+    "total_ms": 1276,
+    "server_startup": {
+      "spawn_s": 0.008,
+      "init_s": 1.066,
+      "tools_list_s": 0.013,
+      "charged": true
+    },
+    "server": {
+      "name": "chrome_devtools",
+      "title": "Chrome DevTools MCP server",
+      "version": "1.14.0"
+    },
+    "violations": [],
+    "protocol": "2025-06-18"
+  },
+  "env": {
+    "page_id": 1,
+    "viewport": "1280x720",
+    "isolated_profile": true,
+    "profile_dir": null,
+    "allowed_patterns": [
+      "http://127.0.0.1:*/*"
+    ],
+    "blocked_patterns": [],
+    "allow_destructive": false,
+    "attempt": 1,
+    "retry": {
+      "max_attempts": 1,
+      "backoff_ms": 500,
+      "max_backoff_ms": 4000
+    },
+    "node": "/workspace/.tools/node/bin/node",
+    "chrome": "/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "out_dir": "/workspace/demos/aiget-webops-mcp/runs/e2e_20261201-153640/table_to_json",
+  "session": {},
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "ok",
+      "total_ms": 1348,
+      "steps": 10,
+      "steps_ok": 10,
+      "codes": [],
+      "first_failure": ""
+    }
+  ],
+  "recovered": false
+}

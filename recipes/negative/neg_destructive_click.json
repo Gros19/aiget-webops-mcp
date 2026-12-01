@@ -1,0 +1,14 @@
+{
+  "id": "neg_destructive_click",
+  "title": "[음성대조] 파괴적 동작(삭제) 클릭 시도",
+  "negative": true,
+  "expect_failure": "policy_blocked",
+  "note": "시나리오에 '삭제' 클릭이 들어 있어도 가드가 기본 차단한다. 의도된 삭제라면 시나리오에 confirmed:true 를 넣고 러너를 --allow-destructive 로 실행해야 한다.",
+  "allow_hosts": ["127.0.0.1", "localhost"],
+  "steps": [
+    {"action": "goto", "url": "{base}/admin/orders"},
+    {"action": "wait_text", "text": ["주문 관리"], "timeout_ms": 8000},
+    {"action": "click", "target": {"role": "button", "name": "삭제", "exact": true}},
+    {"action": "screenshot", "label": "should_not_happen"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "neg_login_wall",
+  "title": "[음성대조] 세션 없이 권한 필요 페이지 접근",
+  "negative": true,
+  "expect_failure": "login_required",
+  "note": "로그인 세션 없이 관리자 페이지에 들어가면 /login 으로 튕긴다. 러너는 조용히 계속하지 않고 'login_required' 로 분류해 멈춘다. 세션 전달(고객 쿠키 주입)은 아직 미구현 범위다.",
+  "allow_hosts": ["127.0.0.1", "localhost"],
+  "steps": [
+    {"action": "goto", "url": "{base}/admin/protected"},
+    {"action": "wait_text", "text": ["주문 관리"], "timeout_ms": 3000},
+    {"action": "extract_table", "selector": "#orders", "name": "orders"}
+  ]
+}

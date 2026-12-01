@@ -1,0 +1,23 @@
+{
+  "id": "neg_index_button",
+  "title": "[음성대조] 위치(인덱스)로 버튼을 지목",
+  "negative": true,
+  "expect_failure": "assertion_failed",
+  "note": "같은 페이지·같은 목표를 '두 번째 버튼'이라는 위치로 지목한 대조군. 기본 레이아웃에서 두 번째 버튼은 '초기화'라서 필터가 풀리고, 12행이 나와 판정이 실패한다(증빙 스크린샷에 남는다). 역할+이름으로 지목하는 admin_order_lookup 과 비교하기 위한 것이다.",
+  "allow_hosts": ["127.0.0.1", "localhost"],
+  "vars": {
+    "order_id": "20261130",
+    "status": "배송중",
+    "layout": "std"
+  },
+  "steps": [
+    {"action": "goto", "url": "{base}/admin/orders?layout={layout}"},
+    {"action": "wait_text", "text": ["주문 관리"], "timeout_ms": 8000},
+    {"action": "fill", "target": {"role": "textbox", "name": "주문번호"}, "value": "{order_id}"},
+    {"action": "fill", "target": {"role": "combobox", "name": "상태"}, "value": "{status}"},
+    {"action": "click", "target": {"role": "button", "index": 1}},
+    {"action": "screenshot", "label": "wrong_button"},
+    {"action": "extract_table", "selector": "#orders", "name": "orders"},
+    {"action": "assert", "kind": "rows_eq", "name": "orders", "value": 1}
+  ]
+}

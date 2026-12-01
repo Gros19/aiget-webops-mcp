@@ -1,0 +1,281 @@
+{
+  "base_url": "http://127.0.0.1:8850",
+  "run_dir": "runs/e2e_20261201-121020",
+  "measured_at": "2026-12-01 12:10:48",
+  "totals": {
+    "runs": 9,
+    "positive_ok": 4,
+    "positive_total": 4,
+    "negative_classified": 4,
+    "negative_total": 4,
+    "runner_ms_sum": 15933,
+    "mcp_calls_sum": 93,
+    "evidence_images": 7,
+    "evidence_bytes": 328965
+  },
+  "runs": [
+    {
+      "recipe": "admin_order_lookup",
+      "recipe_file": "recipes/admin_order_lookup.json",
+      "base_url": "http://127.0.0.1:8850",
+      "exit_code": 0,
+      "wall_s": 3.885,
+      "runner_ms": 2280,
+      "status": "ok",
+      "steps": 13,
+      "mcp_calls": 18,
+      "failures": [],
+      "tables": {
+        "orders": 2
+      },
+      "evidence": 2,
+      "evidence_bytes": 80062,
+      "http": null,
+      "step_ms": {
+        "goto": 279,
+        "wait_text": 127,
+        "fill": 246,
+        "click": 370,
+        "text": 106,
+        "screenshot": 64,
+        "extract_table": 131,
+        "assert": 0
+      },
+      "out": "runs/e2e_20261201-121020/admin_order_lookup",
+      "stdout_tail": "   13 screenshot        64ms  ok      증빙 저장 (final)",
+      "public_site": false
+    },
+    {
+      "recipe": "post_publish_verify",
+      "recipe_file": "recipes/post_publish_verify.json",
+      "base_url": "http://127.0.0.1:8850",
+      "exit_code": 0,
+      "wall_s": 3.773,
+      "runner_ms": 2526,
+      "status": "ok",
+      "steps": 14,
+      "mcp_calls": 22,
+      "failures": [],
+      "tables": {},
+      "evidence": 2,
+      "evidence_bytes": 65283,
+      "http": {
+        "url": "http://127.0.0.1:8850/blog/post-0001",
+        "status": 200,
+        "ms": 17,
+        "bytes": 229
+      },
+      "step_ms": {
+        "goto": 232,
+        "wait_text": 128,
+        "fill": 276,
+        "click": 357,
+        "capture_link": 105,
+        "screenshot": 42,
+        "http_check": 17,
+        "text": 107,
+        "assert": 0
+      },
+      "out": "runs/e2e_20261201-121020/post_publish_verify",
+      "stdout_tail": "   14 screenshot        42ms  ok      증빙 저장 (public_page)",
+      "public_site": false
+    },
+    {
+      "recipe": "table_to_json",
+      "recipe_file": "recipes/table_to_json.json",
+      "base_url": "http://127.0.0.1:8850",
+      "exit_code": 0,
+      "wall_s": 2.564,
+      "runner_ms": 1271,
+      "status": "ok",
+      "steps": 10,
+      "mcp_calls": 9,
+      "failures": [],
+      "tables": {
+        "sales": 5,
+        "channels": 5
+      },
+      "evidence": 1,
+      "evidence_bytes": 54877,
+      "http": null,
+      "step_ms": {
+        "goto": 270,
+        "wait_text": 154,
+        "extract_table": 133,
+        "assert": 0,
+        "text": 106,
+        "screenshot": 74
+      },
+      "out": "runs/e2e_20261201-121020/table_to_json",
+      "stdout_tail": "   10 screenshot        74ms  ok      증빙 저장 (report)",
+      "public_site": false
+    },
+    {
+      "recipe": "public_page_check",
+      "recipe_file": "recipes/public_page_check.json",
+      "base_url": "https://httpbin.org",
+      "exit_code": 0,
+      "wall_s": 3.306,
+      "runner_ms": 1963,
+      "status": "ok",
+      "steps": 8,
+      "mcp_calls": 11,
+      "failures": [],
+      "tables": {},
+      "evidence": 1,
+      "evidence_bytes": 40667,
+      "http": {
+        "url": "https://httpbin.org/status/200",
+        "status": 200,
+        "ms": 230,
+        "bytes": 0
+      },
+      "step_ms": {
+        "goto": 538,
+        "wait_text": 150,
+        "fill": 250,
+        "screenshot": 51,
+        "text": 107,
+        "assert": 0,
+        "http_check": 230
+      },
+      "out": "runs/e2e_20261201-121020/public_page_check",
+      "stdout_tail": "    8 http_check       230ms  ok      HTTP 200 · 230ms · 0B",
+      "public_site": true
+    },
+    {
+      "recipe": "neg_index_button",
+      "recipe_file": "recipes/negative/neg_index_button.json",
+      "base_url": "http://127.0.0.1:8850",
+      "exit_code": 2,
+      "wall_s": 3.294,
+      "runner_ms": 1934,
+      "status": "failed",
+      "steps": 8,
+      "mcp_calls": 14,
+      "failures": [
+        "assertion_failed"
+      ],
+      "tables": {
+        "orders": 13
+      },
+      "evidence": 1,
+      "evidence_bytes": 88076,
+      "http": null,
+      "step_ms": {
+        "goto": 294,
+        "wait_text": 166,
+        "fill": 237,
+        "click": 375,
+        "screenshot": 62,
+        "extract_table": 141,
+        "assert": 0
+      },
+      "out": "runs/e2e_20261201-121020/neg_index_button",
+      "stdout_tail": "   ! assertion_failed: rows_eq 불만족 — 기대 1, 관측 12",
+      "public_site": false
+    },
+    {
+      "recipe": "neg_login_wall",
+      "recipe_file": "recipes/negative/neg_login_wall.json",
+      "base_url": "http://127.0.0.1:8850",
+      "exit_code": 2,
+      "wall_s": 1.924,
+      "runner_ms": 654,
+      "status": "failed",
+      "steps": 1,
+      "mcp_calls": 3,
+      "failures": [
+        "login_required"
+      ],
+      "tables": {},
+      "evidence": 0,
+      "evidence_bytes": 0,
+      "http": null,
+      "step_ms": {
+        "goto": 264
+      },
+      "out": "runs/e2e_20261201-121020/neg_login_wall",
+      "stdout_tail": "   ! login_required: 로그인 화면으로 이동했다: http://127.0.0.1:8850/login?next=/admin/protected",
+      "public_site": false
+    },
+    {
+      "recipe": "neg_slow_timeout",
+      "recipe_file": "recipes/negative/neg_slow_timeout.json",
+      "base_url": "http://127.0.0.1:8850",
+      "exit_code": 2,
+      "wall_s": 2.607,
+      "runner_ms": 1364,
+      "status": "failed",
+      "steps": 2,
+      "mcp_calls": 4,
+      "failures": [
+        "timeout"
+      ],
+      "tables": {},
+      "evidence": 0,
+      "evidence_bytes": 0,
+      "http": null,
+      "step_ms": {
+        "goto": 264,
+        "wait_text": 706
+      },
+      "out": "runs/e2e_20261201-121020/neg_slow_timeout",
+      "stdout_tail": "   ! timeout: wait_for: Error: Timed out after waiting 700ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize",
+      "public_site": false
+    },
+    {
+      "recipe": "neg_destructive_click",
+      "recipe_file": "recipes/negative/neg_destructive_click.json",
+      "base_url": "http://127.0.0.1:8850",
+      "exit_code": 2,
+      "wall_s": 2.033,
+      "runner_ms": 811,
+      "status": "failed",
+      "steps": 3,
+      "mcp_calls": 6,
+      "failures": [
+        "policy_blocked"
+      ],
+      "tables": {},
+      "evidence": 0,
+      "evidence_bytes": 0,
+      "http": null,
+      "step_ms": {
+        "goto": 269,
+        "wait_text": 158,
+        "click": 12
+      },
+      "out": "runs/e2e_20261201-121020/neg_destructive_click",
+      "stdout_tail": "   ! policy_blocked: [destructive_action_blocked] '삭제' 가 포함된 요소는 기본 차단이다 (시나리오 confirmed=False, 러너 allow_destructive=False) (대상: button \"삭제\")",
+      "public_site": false
+    },
+    {
+      "recipe": "variant_slow_timeout_recovered",
+      "recipe_file": "/workspace/demos/aiget-webops-mcp/runs/e2e_20261201-121020/recipes/variant_slow_timeout_recovered.json",
+      "base_url": "http://127.0.0.1:8850",
+      "exit_code": 0,
+      "wall_s": 4.344,
+      "runner_ms": 3130,
+      "status": "ok",
+      "steps": 3,
+      "mcp_calls": 6,
+      "failures": [],
+      "tables": {
+        "settle": 3
+      },
+      "evidence": 0,
+      "evidence_bytes": 0,
+      "http": null,
+      "step_ms": {
+        "goto": 259,
+        "wait_text": 2396,
+        "extract_table": 131
+      },
+      "out": "runs/e2e_20261201-121020/variant_slow_timeout_recovered",
+      "stdout_tail": "    3 extract_table    131ms  ok      2행 추출 (#settle)",
+      "variant_of": "recipes/negative/neg_slow_timeout.json",
+      "note": "같은 지연 페이지에서 대기만 8000ms 로 늘린 경우"
+    }
+  ]
+}

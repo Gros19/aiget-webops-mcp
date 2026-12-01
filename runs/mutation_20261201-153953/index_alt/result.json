@@ -1,0 +1,133 @@
+{
+  "recipe": "admin_order_lookup_index",
+  "title": "관리자 주문 조회 (위치 지목 대조군)",
+  "recipe_file": "",
+  "base_url": "http://127.0.0.1:45451",
+  "started_at": "2026-12-01 15:40:09",
+  "total_ms": 1391,
+  "status": "failed",
+  "page": {
+    "url": "http://127.0.0.1:45451/admin/orders?layout=alt",
+    "title": "주문 관리 · aiget 데모"
+  },
+  "steps": [
+    {
+      "idx": 1,
+      "action": "goto",
+      "target": "http://127.0.0.1:45451/admin/orders?layout=alt",
+      "status": "ok",
+      "ms": 269,
+      "detail": "http://127.0.0.1:45451/admin/orders?layout=alt · 주문 관리 · aiget 데모",
+      "code": ""
+    },
+    {
+      "idx": 2,
+      "action": "wait_text",
+      "target": "주문 관리",
+      "status": "ok",
+      "ms": 203,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 3,
+      "action": "fill",
+      "target": "textbox \"주문번호\" uid=1_115",
+      "status": "ok",
+      "ms": 288,
+      "detail": "입력 완료 (textbox \"주문번호\" ← 20261130)",
+      "code": ""
+    },
+    {
+      "idx": 4,
+      "action": "fill",
+      "target": "combobox \"상태\" uid=1_117",
+      "status": "ok",
+      "ms": 237,
+      "detail": "입력 완료 (combobox \"상태\" ← 배송중)",
+      "code": ""
+    },
+    {
+      "idx": 5,
+      "action": "click",
+      "target": "button \"삭제\" uid=1_42",
+      "status": "blocked",
+      "ms": 13,
+      "detail": "[destructive_action_blocked] '삭제' 가 포함된 요소는 기본 차단이다 (시나리오 confirmed=False, 러너 allow_destructive=False) (대상: button \"삭제\")",
+      "code": "policy_blocked"
+    }
+  ],
+  "tables": {},
+  "texts": {},
+  "assertions": [],
+  "evidence": [],
+  "failures": [
+    {
+      "code": "policy_blocked",
+      "step": 5,
+      "action": "click",
+      "message": "[destructive_action_blocked] '삭제' 가 포함된 요소는 기본 차단이다 (시나리오 confirmed=False, 러너 allow_destructive=False) (대상: button \"삭제\")"
+    }
+  ],
+  "mcp": {
+    "calls": 10,
+    "errors": 0,
+    "total_ms": 1389,
+    "server_startup": {
+      "spawn_s": 0.009,
+      "init_s": 1.076,
+      "tools_list_s": 0.013,
+      "charged": true
+    },
+    "server": {
+      "name": "chrome_devtools",
+      "title": "Chrome DevTools MCP server",
+      "version": "1.14.0"
+    },
+    "violations": [
+      {
+        "code": "destructive_action_blocked",
+        "subject": "button \"삭제\"",
+        "step": "click",
+        "detail": "'삭제' 가 포함된 요소는 기본 차단이다 (시나리오 confirmed=False, 러너 allow_destructive=False)"
+      }
+    ],
+    "protocol": "2025-06-18"
+  },
+  "env": {
+    "page_id": 1,
+    "viewport": "1280x720",
+    "isolated_profile": true,
+    "profile_dir": null,
+    "allowed_patterns": [
+      "http://127.0.0.1:*/*"
+    ],
+    "blocked_patterns": [],
+    "allow_destructive": false,
+    "attempt": 1,
+    "retry": {
+      "max_attempts": 1,
+      "backoff_ms": 500,
+      "max_backoff_ms": 4000
+    },
+    "node": "/workspace/.tools/node/bin/node",
+    "chrome": "/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "out_dir": "/workspace/demos/aiget-webops-mcp/runs/mutation_20261201-153953/index_alt",
+  "session": {},
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "total_ms": 1391,
+      "steps": 5,
+      "steps_ok": 4,
+      "codes": [
+        "policy_blocked"
+      ],
+      "first_failure": "[destructive_action_blocked] '삭제' 가 포함된 요소는 기본 차단이다 (시나리오 confirmed=False, 러너 allow_destructive=False) (대상: button \"삭제\")",
+      "retry_decision": "중단(max_attempts)"
+    }
+  ],
+  "recovered": false
+}

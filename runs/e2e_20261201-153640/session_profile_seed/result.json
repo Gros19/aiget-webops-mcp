@@ -1,0 +1,187 @@
+{
+  "recipe": "session_login",
+  "title": "세션 준비(로그인 1회) — 프로필에 세션 저장",
+  "recipe_file": "",
+  "base_url": "http://127.0.0.1:38317",
+  "started_at": "2026-12-01 15:37:19",
+  "total_ms": 2052,
+  "status": "ok",
+  "page": {
+    "url": "http://127.0.0.1:38317/admin/secure/orders",
+    "title": "주문 관리 · aiget 데모"
+  },
+  "steps": [
+    {
+      "idx": 1,
+      "action": "goto",
+      "target": "http://127.0.0.1:38317/login?next=/admin/secure/orders",
+      "status": "ok",
+      "ms": 313,
+      "detail": "http://127.0.0.1:38317/login?next=/admin/secure/orders · 로그인",
+      "code": ""
+    },
+    {
+      "idx": 2,
+      "action": "wait_text",
+      "target": "관리자 페이지는 로그인이 필요합니다",
+      "status": "ok",
+      "ms": 158,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 3,
+      "action": "fill",
+      "target": "textbox \"아이디\" uid=1_6",
+      "status": "ok",
+      "ms": 260,
+      "detail": "입력 완료 (textbox \"아이디\" ← aiget-demo)",
+      "code": ""
+    },
+    {
+      "idx": 4,
+      "action": "fill",
+      "target": "textbox \"비밀번호\" uid=1_9",
+      "status": "ok",
+      "ms": 254,
+      "detail": "입력 완료 (textbox \"비밀번호\" ← ga-t_lc5oM0-Y1ZK)",
+      "code": ""
+    },
+    {
+      "idx": 5,
+      "action": "click",
+      "target": "button \"로그인\" uid=1_10",
+      "status": "ok",
+      "ms": 289,
+      "detail": "클릭 완료 (button \"로그인\")",
+      "code": ""
+    },
+    {
+      "idx": 6,
+      "action": "wait_text",
+      "target": "주문 관리",
+      "status": "ok",
+      "ms": 142,
+      "detail": "문구 확인",
+      "code": ""
+    },
+    {
+      "idx": 7,
+      "action": "text",
+      "target": "#session-user",
+      "status": "ok",
+      "ms": 111,
+      "detail": "who = 로그인 사용자: aiget-demo · 로그아웃",
+      "code": ""
+    },
+    {
+      "idx": 8,
+      "action": "assert",
+      "target": "text_contains:who",
+      "status": "ok",
+      "ms": 0,
+      "detail": "판정 통과 (text_contains)",
+      "code": ""
+    },
+    {
+      "idx": 9,
+      "action": "screenshot",
+      "target": "logged_in",
+      "status": "ok",
+      "ms": 56,
+      "detail": "증빙 저장 (logged_in)",
+      "code": ""
+    }
+  ],
+  "tables": {},
+  "texts": {
+    "who": "로그인 사용자: aiget-demo · 로그아웃"
+  },
+  "assertions": [
+    {
+      "kind": "text_contains",
+      "name": "who",
+      "expected": "로그인 사용자",
+      "observed": "로그인 사용자: aiget-demo · 로그아웃",
+      "ok": true
+    }
+  ],
+  "evidence": [
+    {
+      "label": "logged_in",
+      "attempt": 1,
+      "file": "evidence/01_logged_in.png",
+      "bytes": 85739,
+      "sha256": "9342e654f0384f79d4198b7de5fea1e8cd005a3b99575f76ca6fdee075cdda8f"
+    }
+  ],
+  "failures": [],
+  "mcp": {
+    "calls": 16,
+    "errors": 0,
+    "total_ms": 2023,
+    "server_startup": {
+      "spawn_s": 0.008,
+      "init_s": 1.06,
+      "tools_list_s": 0.016,
+      "charged": true
+    },
+    "server": {
+      "name": "chrome_devtools",
+      "title": "Chrome DevTools MCP server",
+      "version": "1.14.0"
+    },
+    "violations": [],
+    "protocol": "2025-06-18"
+  },
+  "env": {
+    "page_id": 1,
+    "viewport": "1280x720",
+    "isolated_profile": false,
+    "profile_dir": "/tmp/webops-e2e-profile-f_1xhtq4",
+    "allowed_patterns": [
+      "http://127.0.0.1:*/*"
+    ],
+    "blocked_patterns": [],
+    "allow_destructive": false,
+    "attempt": 1,
+    "retry": {
+      "max_attempts": 1,
+      "backoff_ms": 500,
+      "max_backoff_ms": 4000
+    },
+    "node": "/workspace/.tools/node/bin/node",
+    "chrome": "/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "out_dir": "/workspace/demos/aiget-webops-mcp/runs/e2e_20261201-153640/session_profile_seed",
+  "session": {
+    "source": "profile",
+    "mode": "profile",
+    "path": null,
+    "profile_dir": "/tmp/webops-e2e-profile-f_1xhtq4",
+    "fingerprint": null,
+    "file_mode": null,
+    "cookies": [],
+    "cookie_count": 0,
+    "http_only_count": 0,
+    "origins": [],
+    "warnings": [],
+    "applied": true,
+    "verified": [],
+    "skipped": [],
+    "missing": [],
+    "note": "프로필 디렉터리를 브라우저가 직접 열었다 — 쿠키는 브라우저 저장소에 있다(HttpOnly 포함)"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "ok",
+      "total_ms": 2052,
+      "steps": 9,
+      "steps_ok": 9,
+      "codes": [],
+      "first_failure": ""
+    }
+  ],
+  "recovered": false
+}

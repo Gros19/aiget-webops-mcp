@@ -1,0 +1,62 @@
+{
+  "id": "public_page_check",
+  "title": "공개 테스트 페이지에서 폼 입력·HTTP 확인",
+  "purpose": "고객 사이트가 아닌 공개 페이지에서도 같은 방식이 동작하는지 확인하는 최소 점검 시나리오. 로그인·개인정보가 없고, HTTP 테스트용으로 공개된 httpbin.org 를 대상으로 한다. 전송(Submit)은 하지 않는다 — 밖으로 쓰기를 남기지 않기 위해서다.",
+  "allow_hosts": [
+    "httpbin.org"
+  ],
+  "vars": {
+    "customer": "aiget-check"
+  },
+  "steps": [
+    {
+      "action": "goto",
+      "url": "https://httpbin.org/forms/post"
+    },
+    {
+      "action": "wait_text",
+      "text": [
+        "Customer name"
+      ],
+      "timeout_ms": 20000
+    },
+    {
+      "action": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Customer name"
+      },
+      "value": "{customer}"
+    },
+    {
+      "action": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Telephone"
+      },
+      "value": "010-0000-0000"
+    },
+    {
+      "action": "screenshot",
+      "label": "form_filled"
+    },
+    {
+      "action": "text",
+      "selector": "body",
+      "name": "body"
+    },
+    {
+      "action": "assert",
+      "kind": "text_contains",
+      "name": "body",
+      "value": "Customer name"
+    },
+    {
+      "action": "http_check",
+      "url": "https://httpbin.org/status/200",
+      "expect": 200,
+      "timeout_s": 20
+    }
+  ],
+  "note": "공개 페이지의 폼 라벨은 'Customer name:' 처럼 콜론이 붙어 나온다. 그래서 여기서는 exact 대신 부분 일치(기본값)로 지목한다."
+}
