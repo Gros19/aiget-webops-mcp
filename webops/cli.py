@@ -21,8 +21,8 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import __version__, config, report, session as session_mod
-from .mcp_client import MCPClient
+from . import __version__, config, doctor_checks, report, session as session_mod
+from .mcp_client import MCPClient, MCPError, MCPTimeout, StdoutPollution
 from .retry import RetryPolicy
 from .runner import Runner
 
@@ -41,7 +41,8 @@ def _allow_patterns(recipe: dict, base_url: str) -> list[str]:
 
 
 def _client(env: dict, recipe: dict, base_url: str, *, headed: bool = False,
-            session=None, allow_patterns: list[str] | None = None) -> MCPClient:
+            session=None, allow_patterns: list[str] | None = None,
+            fail_on_pollution: bool = True) -> MCPClient:
     profile_dir = session.profile_dir if (session is not None and session.mode == "profile") else None
     isolated = bool(recipe.get("isolated", True))
     if profile_dir:
@@ -58,6 +59,7 @@ def _client(env: dict, recipe: dict, base_url: str, *, headed: bool = False,
         viewport=recipe.get("viewport", "1280x720"),
         ld_library_path=env.get("ld_library_path"),
         profile_dir=profile_dir,
+        fail_on_pollution=fail_on_pollution,
     )
 
 
@@ -81,29 +83,97 @@ def _retry_policy(args) -> RetryPolicy:
     )
 
 
+_MARK = {"ok": "OK ", "warn": "!  ", "fail": "X  "}
+
+
+def _probe_call(c: MCPClient, args) -> tuple[dict, dict]:
+    """안전한 도구 1개를 실제로 호출해 응답 형태·크기·시간을 본다(TE-02·RES-01~03)."""
+    tool = getattr(args, "probe_tool", None) or doctor_checks.choose_probe_tool(c.tools)
+    if not tool:
+        return (doctor_checks.entry("tool_call", "warn",
+                                    "필수 인자 없는 도구가 없어 호출 점검을 건너뜬다"), {})
+    timeout = float(getattr(args, "probe_timeout", 20.0) or 20.0)
+    try:
+        r = c.call(tool, {}, timeout=timeout)
+    except MCPTimeout:
+        return (doctor_checks.entry("tool_call", "fail",
+                                    f"{tool} 가 {timeout:g}s 안에 끝나지 않았다(timeout) — 서버에 무한 대기 경로가 있다",
+                                    tool=tool),
+                {"tool": tool, "timeout_s": timeout})
+    except MCPError as e:
+        return (doctor_checks.entry("tool_call", "fail", f"{tool} 호출 실패: {str(e)[:160]}", tool=tool),
+                {"tool": tool, "error": str(e)[:300]})
+    text_bytes = len(r["text"].encode("utf-8"))
+    chk = doctor_checks.check_call(tool, int(r["ms"]), bool(r["is_error"]), text_bytes, r.get("raw"))
+    return chk, {"tool": tool, "ms": r["ms"], "is_error": bool(r["is_error"]), "bytes": text_bytes}
+
+
 def cmd_doctor(args) -> int:
     env = config.resolve(vars(args))
     rep = config.doctor_report(env)
+    env_ok = bool(rep["ok"])
+    checks = [{"check": c["check"], "status": "ok" if c["ok"] else "fail",
+               "ok": bool(c["ok"]), "detail": c["detail"]} for c in rep["checks"]]
+    server: dict = {}
+    probe: dict = {}
+
+    if env_ok:
+        # 서버를 실제로 띄우고, 기동·도구 스키마·호출·stdout을 한 번에 본다.
+        # stdout 오염은 여기서 직접 판정해야 하므로 엄격 모드를 끈다(대신 stdout_clean 이 X 로 남는다).
+        c = _client(env, {"viewport": "1280x720"}, args.probe_url or "http://127.0.0.1:1/",
+                    fail_on_pollution=False)
+        try:
+            try:
+                c.start()
+            except MCPError as e:
+                checks.append(doctor_checks.entry(
+                    "mcp_handshake", "fail", f"기동·핸드셰이크 실패: {str(e)[:200]}",
+                    stderr_tail=c.stderr_tail(5)))
+            else:
+                server = {
+                    "name": c.server_info.get("name"),
+                    "version": c.server_info.get("version"),
+                    "protocol": c.protocol,
+                    "tools": len(c.tools),
+                    "init_s": c.startup.get("init_s"),
+                    "tools_list_s": c.startup.get("tools_list_s"),
+                    "capabilities": sorted(c.capabilities.keys()),
+                }
+                checks.append(doctor_checks.entry(
+                    "mcp_handshake", "ok",
+                    f"{server['name']} {server['version']} · 도구 {server['tools']}개 · "
+                    f"initialize {server['init_s']}s · protocol {server['protocol'] or '-'}"))
+                checks.append(doctor_checks.check_capabilities(c.capabilities, c.tools))
+                checks.append(doctor_checks.check_tool_names(c.tools))
+                checks.append(doctor_checks.check_tool_schema(c.tools))
+                checks.append(doctor_checks.check_descriptions(c.tools))
+                chk, probe = _probe_call(c, args)
+                checks.append(chk)
+                checks.append(doctor_checks.check_stdout(c.pollution_report()))
+        finally:
+            c.close()
+
+    summary = doctor_checks.summarize(checks)
+    out = {"version": __version__, "platform": rep["platform"], "ok": summary["ok"],
+           "counts": summary, "checks": checks, "server": server, "probe": probe}
     if args.json:
-        print(json.dumps(rep, ensure_ascii=False, indent=2))
-        return 0 if rep["ok"] else 1
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 0 if summary["ok"] else 1
+
     print(f"aiget-webops {__version__} · {rep['platform']}")
-    for c in rep["checks"]:
-        print(f"  {'OK ' if c['ok'] else 'X  '} {c['check']:<16} {c['detail']}")
-    if not rep["ok"]:
+    for c in checks:
+        print(f"  {_MARK.get(c.get('status'), '?  ')} {c['check']:<16} {c['detail']}")
+    fails = [c for c in checks if c.get("status") == "fail"]
+    warns = [c for c in checks if c.get("status") == "warn"]
+    if fails and not env_ok:
         print("\n해결: `npm i chrome-devtools-mcp@1.14.0` 후 --server 로 경로를 넘기거나,"
               "\n      node/chrome 경로를 webops.config.json 또는 환경변수로 지정하세요.")
-        return 1
-    # 서버를 실제로 띄워 도구 수까지 확인
-    recipe = {"viewport": "1280x720"}
-    c = _client(env, recipe, args.probe_url or "http://127.0.0.1:1/")
-    try:
-        c.start()
-        print(f"  OK  mcp_server       {c.server_info.get('name')} {c.server_info.get('version')} "
-              f"· 도구 {len(c.tools)}개 · initialize {c.startup.get('init_s')}s")
-    finally:
-        c.close()
-    return 0
+    elif fails:
+        print("\n해결: 위 X 항목이 '붙지 않는' 원인이다. stdout 은 JSON-RPC 전용이어야 하고(로그는 stderr),"
+              "\n      도구 이름은 [A-Za-z0-9_.-] 128자 이내, inputSchema 는 type=object + required⊆properties 여야 한다.")
+    elif warns:
+        print(f"\n참고: WARN {len(warns)}건은 붙지만 모델·사람이 오해할 수 있는 항목이다(설명·응답 크기·지연).")
+    return 0 if summary["ok"] else 1
 
 
 def cmd_recipes(args) -> int:
@@ -167,6 +237,27 @@ def _vars_from(args) -> dict:
     return out
 
 
+def _pollution_payload(recipe: dict, client: MCPClient, err: StdoutPollution) -> dict:
+    """stdout 오염으로 기동을 중단했을 때도 결과 파일은 남긴다."""
+    return {
+        "recipe": recipe.get("id"),
+        "status": "failed",
+        "total_ms": 0,
+        "steps": [],
+        "attempts": [],
+        "failures": [{"code": "stdout_pollution", "message": str(err)}],
+        "mcp": {
+            "calls": 0,
+            "errors": 1,
+            "total_ms": 0,
+            "server_startup": dict(client.startup),
+            "server": client.server_info,
+            "stdout_pollution": client.pollution_report(),
+        },
+        "env": {"page_id": None},
+    }
+
+
 def _run_one(recipe_path: Path, args, out_dir: Path, *, client: MCPClient | None = None,
              session=None, allow_patterns: list[str] | None = None) -> tuple[int, dict]:
     recipe = _load_recipe(recipe_path)
@@ -174,10 +265,22 @@ def _run_one(recipe_path: Path, args, out_dir: Path, *, client: MCPClient | None
     out_dir.mkdir(parents=True, exist_ok=True)
     own_client = client is None
     if own_client:
-        client = _client(env, recipe, args.base_url, headed=args.headed, session=session)
+        client = _client(env, recipe, args.base_url, headed=args.headed, session=session,
+                         fail_on_pollution=not getattr(args, "tolerate_stdout_noise", False))
     try:
         if own_client:
-            client.start()
+            try:
+                client.start()
+            except StdoutPollution as e:
+                print(f"stdout 오염으로 중단: {e}", file=sys.stderr)
+                print("  서버 로그를 stderr 로 보내도록 고치는 것이 맞고,"
+                      " 확인 후 계속하려면 --tolerate-stdout-noise 를 쓰세요.", file=sys.stderr)
+                payload = _pollution_payload(recipe, client, e)
+                (out_dir / "result.json").write_text(
+                    json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+                if args.json:
+                    print(json.dumps(payload, ensure_ascii=False, indent=2))
+                return 4, payload
         runner = Runner(
             client, recipe,
             base_url=args.base_url, out_dir=out_dir,
@@ -252,8 +355,16 @@ def cmd_run_all(args) -> int:
                 if p not in patterns:
                     patterns.append(p)
         client = _client(env, {"viewport": "1280x720"}, args.base_url, headed=args.headed,
-                         session=session, allow_patterns=patterns)
-        client.start()
+                         session=session, allow_patterns=patterns,
+                         fail_on_pollution=not getattr(args, "tolerate_stdout_noise", False))
+        try:
+            client.start()
+        except StdoutPollution as e:
+            client.close()
+            print(f"stdout 오염으로 중단: {e}", file=sys.stderr)
+            print("  서버 로그를 stderr 로 보내도록 고치는 것이 맞고,"
+                  " 확인 후 계속하려면 --tolerate-stdout-noise 를 쓰세요.", file=sys.stderr)
+            return 4
 
     summary = []
     worst = 0
@@ -317,6 +428,10 @@ def build_parser() -> argparse.ArgumentParser:
     d = sub.add_parser("doctor", help="실행 환경 점검", parents=[common])
     d.add_argument("--json", action="store_true")
     d.add_argument("--probe-url", default=None)
+    d.add_argument("--probe-tool", dest="probe_tool", default=None,
+                   help="호출 점검에 쓸 도구(기본: 필수 인자 없는 안전한 도구 자동 선택)")
+    d.add_argument("--probe-timeout", dest="probe_timeout", type=float, default=20.0,
+                   help="호출 점검 제한 시간(초, 기본 20)")
     d.set_defaults(func=cmd_doctor)
 
     r = sub.add_parser("recipes", help="시나리오 목록", parents=[common])
@@ -343,6 +458,8 @@ def build_parser() -> argparse.ArgumentParser:
         sp.add_argument("--retry-backoff-ms", dest="retry_backoff_ms", type=int, default=500)
         sp.add_argument("--retry-max-backoff-ms", dest="retry_max_backoff_ms", type=int, default=4000)
         sp.add_argument("--json", action="store_true")
+        sp.add_argument("--tolerate-stdout-noise", dest="tolerate_stdout_noise", action="store_true",
+                        help="서버가 stdout 에 비-JSON 줄을 섞어도 계속 실행(결과 JSON 에 기록)")
         if name == "run-all":
             sp.add_argument("--reuse-server", dest="reuse_server", action="store_true",
                             help="MCP 서버 프로세스 1개를 재사용(시나리오당 기동 고정비 제거)")

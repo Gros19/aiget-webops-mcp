@@ -22,6 +22,8 @@ import subprocess
 import threading
 import time
 
+from . import __version__
+
 PROTOCOL_VERSION = "2025-06-18"
 
 
@@ -35,6 +37,15 @@ class MCPTimeout(MCPError):
 
 class ToolError(MCPError):
     """도구가 isError=true 로 돌아왔다(페이지 쪽 실패)."""
+
+
+class StdoutPollution(MCPError):
+    """서버 stdout 에 JSON-RPC 가 아닌 줄이 섞였다(LOG-01 · protocol output isolation).
+
+    MCP stdio 전송에서 stdout 은 JSON-RPC 메시지 전용이다. 배너·print·console.log 가
+    한 줄이라도 섞이면 클라이언트 파서에 따라 핸드셰이크가 멈춘다. 이 러너는 그 줄을
+    버리지 않고 모아 두었다가 기동 직후 알린다.
+    """
 
 
 def _text_of(result: dict) -> str:
@@ -66,6 +77,7 @@ class MCPClient:
         env: dict | None = None,
         ld_library_path: str | None = None,
         profile_dir: str | None = None,
+        fail_on_pollution: bool = True,
     ):
         self.node = node
         self.server = server
@@ -80,6 +92,8 @@ class MCPClient:
         self.env = env
         self.ld_library_path = ld_library_path
         self.profile_dir = profile_dir
+        #: stdout 에 섞인 비-JSON 줄을 만나면 기동을 중단할지(진단 목적으로만 끈다).
+        self.fail_on_pollution = fail_on_pollution
 
         self.proc: subprocess.Popen | None = None
         self._q: queue.Queue = queue.Queue()
@@ -87,11 +101,16 @@ class MCPClient:
         self._lock = threading.Lock()
         self.server_info: dict = {}
         self.protocol: str = ""
+        self.capabilities: dict = {}         # initialize 응답의 capabilities(도구 광고 여부 판정용)
         self.tools: list[dict] = []
         self.calls: list[dict] = []          # {"tool","ms","is_error","chars"}
         self.startup: dict = {}              # {"spawn_s","init_s","tools_list_s"}
         self.runs_served: int = 0            # 이 프로세스로 끝낸 시나리오 수(프로세스 재사용 실측용)
         self._stderr_lines: list[str] = []
+        #: stdout 에 섞여 들어온 비-JSON 줄(최대 200자 × 100줄). 조용히 버리지 않는다.
+        self.stdout_pollution: list[str] = []
+        self.stdout_pollution_total: int = 0
+        self._pollution_lock = threading.Lock()
 
     # ---------------------------------------------------------------- 기동
     def argv(self) -> list[str]:
@@ -146,7 +165,7 @@ class MCPClient:
             {
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": {"roots": {"listChanged": True}},
-                "clientInfo": {"name": "aiget-webops", "version": "0.1.0"},
+                "clientInfo": {"name": "aiget-webops", "version": __version__},
             },
             timeout=60,
         )
@@ -154,12 +173,17 @@ class MCPClient:
         res = init.get("result") or {}
         self.server_info = res.get("serverInfo") or {}
         self.protocol = res.get("protocolVersion") or ""
+        self.capabilities = res.get("capabilities") or {}
         self._notify("notifications/initialized")
 
         t2 = time.perf_counter()
         tl = self._request("tools/list", {}, timeout=30)
         self.startup["tools_list_s"] = round(time.perf_counter() - t2, 3)
         self.tools = (tl.get("result") or {}).get("tools") or []
+
+        # stdout 청결 판정은 핸드셰이크가 끝난 뒤에 한다(그 사이 들어온 줄까지 포함).
+        if self.fail_on_pollution and self.stdout_pollution_total:
+            raise StdoutPollution(self.pollution_message())
 
     # -------------------------------------------------------- 실행 회계
     def begin_run(self) -> dict:
@@ -211,11 +235,36 @@ class MCPClient:
             try:
                 msg = json.loads(line)
             except json.JSONDecodeError:
+                self._record_pollution(line)
+                continue
+            if not isinstance(msg, dict):
+                # JSON 이지만 객체가 아니면 JSON-RPC 메시지가 될 수 없다.
+                self._record_pollution(line)
                 continue
             if "id" in msg and "method" in msg:
                 self._answer_server_request(msg)
                 continue
             self._q.put(msg)
+
+    def _record_pollution(self, line: str) -> None:
+        """stdout 에 섞인 비-JSON 줄을 보관한다(로그는 stderr 로 가야 한다)."""
+        with self._pollution_lock:
+            self.stdout_pollution_total += 1
+            if len(self.stdout_pollution) < 100:
+                self.stdout_pollution.append(line[:200])
+
+    def pollution_report(self) -> dict:
+        """stdout 오염 요약(결과 JSON·doctor 출력용)."""
+        with self._pollution_lock:
+            lines = list(self.stdout_pollution)
+            total = self.stdout_pollution_total
+        return {"count": total, "first": lines[0] if lines else "", "lines": lines[:5]}
+
+    def pollution_message(self) -> str:
+        first = self.stdout_pollution[0][:120] if self.stdout_pollution else ""
+        n = self.stdout_pollution_total
+        return (f"stdout pollution: {n} non-JSON line(s) on stdout; first={first!r} "
+                f"— server logs must go to stderr (LOG-01)")
 
     def _read_stderr(self) -> None:
         assert self.proc and self.proc.stderr
@@ -318,6 +367,7 @@ class MCPClient:
             "calls": len(self.calls),
             "errors": sum(1 for c in self.calls if c["is_error"]),
             "total_ms": sum(c["ms"] for c in self.calls),
+            "stdout_pollution": self.stdout_pollution_total,
             "by_tool": {
                 k: {"n": len(v), "total_ms": sum(v), "avg_ms": round(sum(v) / len(v), 1)}
                 for k, v in sorted(by_tool.items())

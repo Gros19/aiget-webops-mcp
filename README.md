@@ -1,7 +1,7 @@
 # aiget-webops-mcp — chrome-devtools-mcp 기반 웹 자동화 러너 (외주 납품형 MVP)
 
 [![tests](https://github.com/Gros19/aiget-webops-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/Gros19/aiget-webops-mcp/actions/workflows/tests.yml)
-Apache-2.0 · Python 표준 라이브러리만 · `pytest` 58 passed
+Apache-2.0 · Python 표준 라이브러리만 · `pytest` 85 passed
 
 > 공개 저장소: **https://github.com/Gros19/aiget-webops-mcp**
 
@@ -30,7 +30,7 @@ Apache-2.0 · Python 표준 라이브러리만 · `pytest` 58 passed
 | 명령 전체 wall time | 2.56 ~ 3.89초 (Python 기동 포함) | `summary.json` |
 | MCP 호출 | 시나리오당 9 ~ 22회 | `summary.json` |
 | 증빙 스크린샷 | 7장 / 328,965B (SHA-256 기록) | `runs/e2e_…/evidence/` |
-| 단위 테스트 | **58 passed** (`pytest`) | `python3 -m pytest tests -q` |
+| 단위 테스트 | **85 passed** (`pytest`) | `python3 -m pytest tests -q` |
 | 구조 변경 대조 | 역할+이름 지목 **2/2**, 위치 지목 **0/2** | `runs/mutation_20261201-121050/summary.md` |
 | 실측 장비 | Linux 2 vCPU (Xeon 8488C) · GPU 없음 · chrome-headless-shell 159 · viewport 1280×720 | — |
 
@@ -95,16 +95,58 @@ npm i chrome-devtools-mcp@1.14.0
 python3 -m webops doctor
 ```
 
-`doctor` 출력 예(이 장비):
+`doctor` 출력 예(이 장비, 2026-12-03 실측):
 
 ```
-aiget-webops 0.1.0 · linux 3.12.16
+aiget-webops 0.2.0 · linux 3.12.16
   OK  node             /workspace/.tools/node/bin/node
-  OK  mcp_server       chrome_devtools 1.14.0 · 도구 33개 · initialize 1.256s
-  OK  chrome           .../chrome-headless-shell
+  OK  mcp_server       /workspace/.../chrome-devtools-mcp.js
+  OK  chrome           /workspace/.cache/.../chrome-headless-shell
+  OK  ld_library_path  /workspace/.tools/deblibs/libs
+  OK  mcp_handshake    chrome_devtools 1.14.0 · 도구 33개 · initialize 1.611s · protocol 2025-06-18
+  OK  tool_caps        capabilities.tools 광고 = tools/list 33개
+  OK  tool_names       도구 33개 · 규격 위반 0 · 중복 0
+  OK  tool_schema      inputSchema 33개 · required 정합
+  OK  tool_desc        설명 33개 · 12자 이상
+  OK  tool_call        list_pages 562ms · 0.0KB · isError=false
+  OK  stdout_clean     비-JSON 줄 0 — stdout 이 JSON-RPC 전용
 ```
 
 경로 우선순위: **명령행 인자 > 환경변수(`WEBOPS_NODE`·`WEBOPS_SERVER`·`WEBOPS_CHROME`·`WEBOPS_LD_LIBRARY_PATH`) > `webops.config.json` > 자동 탐색**.
+
+`doctor` 는 경로 4개만 보지 않고, 서버를 실제로 띄워 **핸드셰이크·capabilities·도구 이름/스키마/설명·
+도구 호출 1회·stdout 청결**까지 판정합니다(0.2.0). FAIL 이 하나라도 있으면 종료 코드 1입니다.
+
+### 3-1. 클라이언트 설정 예시 (MCP 호스트에 직접 붙일 때)
+
+이 러너는 CLI 지만, 브라우저 엔진(`chrome-devtools-mcp`)은 표준 stdio MCP 서버입니다. 같은 옵션으로
+Claude Desktop·Cursor 같은 호스트의 `mcpServers` 에 넣어 그대로 확인할 수 있습니다. 아래 `command`·`args` 는
+`webops/mcp_client.py` 의 `argv()` 가 실제로 만드는 값과 같습니다.
+
+```json
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "/workspace/.tools/node/bin/node",
+      "args": [
+        "/workspace/scratch/cdmcp/node_modules/chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js",
+        "--headless",
+        "--isolated",
+        "--executablePath=/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell",
+        "--chromeArg=--no-sandbox",
+        "--chromeArg=--disable-gpu",
+        "--chromeArg=--disable-dev-shm-usage",
+        "--viewport=1280x720",
+        "--no-usage-statistics",
+        "--no-performance-crux"
+      ],
+      "env": {"LD_LIBRARY_PATH": "/workspace/.tools/deblibs/libs"}
+    }
+  }
+}
+```
+
+다른 장비(Chrome 이 설치된 PC·Mac)에서는 `"command": "npx"`, `"args": ["-y", "chrome-devtools-mcp@1.14.0", "--headless", "--isolated", "--no-usage-statistics", "--no-performance-crux"]` 로 줄이고 `--executablePath`·`env` 를 뺍니다.
 
 ## 4. 실행
 
@@ -138,7 +180,14 @@ python3 -m webops run recipes/session_admin_lookup.json --base-url http://127.0.
 python3 -m webops run recipes/flaky_settle_retry.json --base-url http://127.0.0.1:8811 \
     --retry 2 --retry-backoff-ms 500 --out runs/retry
 python3 -m webops run-all recipes --base-url http://127.0.0.1:8811 --reuse-server --out runs/batch
+
+# 서버가 stdout 에 배너를 섞는 것을 확인했고 굳이 계속 돌려야 할 때(기본은 중단)
+python3 -m webops run recipes/admin_order_lookup.json --base-url http://127.0.0.1:8811 \
+    --out runs/tolerant --tolerate-stdout-noise
 ```
+
+종료 코드: `0` 성공 · `1` doctor FAIL · `2` 단계 실패 · `3` 세션 준비 실패 · `4` stdout 오염으로 기동 중단.
+`4` 일 때도 `result.json` 은 남기고(`mcp.stdout_pollution` 에 줄 수·첫 줄), 서버 로그를 stderr 로 옮기는 것이 맞는 수리입니다.
 
 콘솔 출력은 단계별로 남습니다(실제 출력):
 
@@ -227,6 +276,7 @@ runs/<이름>/
 | `policy_blocked` | 정책 차단 | `[destructive_action_blocked] '삭제' 가 포함된 요소는 기본 차단이다` |
 | `http_error` / `tool_error` | HTTP·도구 오류 | 4xx/5xx, 브라우저 오류 |
 | `session_*` | 세션 준비·주입 실패 | `session_in_repo`(저장소 안 파일 거부) · `session_injection_failed`(쿠키가 자리잡지 않음) |
+| `stdout_pollution` | 서버가 stdout 에 JSON-RPC 아닌 줄을 씀 | 기동 직후 `banner` 1줄만 섞여도 핸드셰이크 전에 중단(종료 코드 4). `--tolerate-stdout-noise` 로 통과시키면 결과에 줄 수가 남는다 |
 
 이 분류가 **유지보수 계약의 근거**입니다. "안 됩니다"가 아니라 "구조 변경인지, 세션인지, 대기인지"를 바로 말할 수 있습니다.
 
@@ -252,11 +302,11 @@ runs/<이름>/
 
 ```
 aiget-webops-mcp/
-├── webops/            러너 본체 (mcp_client · snapshot · extract · guard · session · retry · runner · report · cli · config)
+├── webops/            러너 본체 (mcp_client · snapshot · extract · guard · session · retry · runner · report · cli · config · doctor_checks)
 ├── recipes/           시나리오 JSON (대표 4, 세션 2, 재시도 1, negative/ 6)
 ├── demosite/          검증용 로컬 관리자 페이지 모형 (표준 라이브러리, 함정 9종 내장)
 ├── scripts/           e2e_run.py · bench_reuse.py · mutation_test.py · make_report.py · dev_server_and_run.sh
-├── tests/             pytest 58건 (파서·가드·추출·러너·세션·재시도·재사용)
+├── tests/             pytest 85건 (파서·가드·추출·러너·세션·재시도·재사용·doctor 판정·stdout 오염)
 ├── runs/              실행 산출물 (result.json · report.md · evidence/)
 ├── docs/              실측 리포트 · 납품 운영 안내
 ├── LICENSE · NOTICE · THIRD_PARTY.md
@@ -265,7 +315,7 @@ aiget-webops-mcp/
 ## 12. 재현
 
 ```bash
-python3 -m pytest tests -q            # 58 passed
+python3 -m pytest tests -q            # 85 passed
 python3 scripts/e2e_run.py --tag e2e  # 대표 4 + 음성대조 4 + 변형 1 실측
 python3 scripts/mutation_test.py      # 역할+이름 vs 위치 대조
 ```

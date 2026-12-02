@@ -165,6 +165,12 @@ def render(r: RunResult, recipe: dict | None = None) -> str:
         lines.append(f"- 허용 URL 패턴: `{', '.join(r.env['allowed_patterns'])}`")
     if r.env.get("blocked_patterns"):
         lines.append(f"- 차단 URL 패턴: `{', '.join(r.env['blocked_patterns'])}`")
+    pol = r.mcp.get("stdout_pollution") or {}
+    if pol.get("count"):
+        lines.append(f"- **stdout 오염 {pol['count']}줄**(LOG-01) — 예: `{pol.get('first', '')[:80]}`"
+                     " · 서버 로그는 stderr 로 보내야 한다")
+    else:
+        lines.append("- stdout 청결: 비-JSON 줄 0(LOG-01)")
     lines.append(f"- 파괴적 동작 허용: {r.env.get('allow_destructive')}")
     per_tool = (r.mcp.get("by_tool") or {})
     lines.append("")

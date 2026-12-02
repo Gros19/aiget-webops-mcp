@@ -41,6 +41,14 @@ class StepFailure(RuntimeError):
         self.code = code
 
 
+def _pollution_of(client) -> dict:
+    """stdout 오염 보고치(클라이언트 대역이 없으면 0으로 본다)."""
+    fn = getattr(client, "pollution_report", None)
+    if callable(fn):
+        return fn()
+    return {"count": 0, "first": "", "lines": []}
+
+
 @dataclass
 class StepResult:
     idx: int
@@ -342,6 +350,7 @@ class Runner:
                 "total_ms": sum(x["ms"] for x in self.c.calls[calls_before:]),
                 "server_startup": startup,
                 "server": self.c.server_info,
+                "stdout_pollution": _pollution_of(self.c),
                 "violations": self.guard.violations,
             }
             self.result.env = {
