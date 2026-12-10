@@ -2,9 +2,9 @@
 """chrome-devtools-mcp 를 stdio JSON-RPC 로 부르는 최소·강건 클라이언트.
 
 왜 직접 구현했나
-  공식 MCP SDK(파이썬)를 넣으면 납품물의 설치 의존성이 늘어난다. 이 러너는
+  공식 MCP SDK(파이썬)를 넣으면 제품의 설치 의존성이 늘어난다. 이 러너는
   MCP stdio 프로토콜(initialize → tools/list → tools/call)만 쓰므로 표준 라이브러리로
-  충분하고, 고객 환경에 `pip install` 없이 폴더째 복사해 쓸 수 있다.
+  충분하고, 다른 장비에 `pip install` 없이 폴더째 복사해 쓸 수 있다.
 
 이 클라이언트가 추가로 보장하는 것
   · 모든 도구 호출의 지연(ms)과 오류 여부를 기록한다(실측 리포트의 근거).
@@ -129,7 +129,7 @@ class MCPClient:
             "--chromeArg=--disable-gpu",
             "--chromeArg=--disable-dev-shm-usage",
             f"--viewport={self.viewport}",
-            "--no-usage-statistics",     # 텔레메트리 차단(납품 기본값)
+            "--no-usage-statistics",     # 텔레메트리 차단(제품 기본값)
             "--no-performance-crux",     # 외부 CrUX 호출 차단
         ]
         if self.workspace:

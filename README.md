@@ -150,7 +150,7 @@ python3 -m webops run recipes/admin_order_lookup.json \
 # A whole folder
 python3 -m webops run-all recipes/negative --base-url http://127.0.0.1:8811 --out runs/neg
 
-# Override variables (customer values)
+# Override variables (environment-specific values)
 python3 -m webops run recipes/admin_order_lookup.json --base-url https://admin.customer.example \
     --var order_id=20261201 --var status=결제완료
 
@@ -269,20 +269,20 @@ That taxonomy is what makes a maintenance answer possible: instead of "it doesn'
 ## 9. Limitations (what it does not do)
 
 - **HttpOnly session cookies cannot be supplied through a cookie file**, because page JavaScript (`document.cookie`) cannot set HttpOnly cookies. The cookie path records such cookies as `skipped: http_only`; when the session depends on HttpOnly, use the **profile** path (`--session-profile`) — it needs one manual login first and must be refreshed when the session expires.
-- **Captchas, second-factor prompts, and bot blocking are out of scope.** Whether a site's terms allow automation is the customer's call.
+- **Captchas, second-factor prompts, and bot blocking are out of scope.** Whether a site's terms allow automation is the operator's call.
 - **SPA transition animations** can make an element vanish right after a click and produce `element_not_found`. That class means "the same result on a rerun", so it is not retried by default — the structure or label has to change.
 - Headless rendering can differ slightly from a real screen (fonts, scrolling).
-- Buttons with no accessible name (icon only) cannot be targeted; adding `aria-label` on the customer page is the cheapest fix.
+- Buttons with no accessible name (icon only) cannot be targeted; adding `aria-label` on the target page is the cheapest fix.
 - Each scenario pays a **fixed ~1 s** server start. `run-all --reuse-server` reuses one process, making it 0 ms from the second scenario (measured: about 1.0 s saved per scenario).
 
-## 10. How it is used in delivery and maintenance
+## 10. How it is used in operation and maintenance
 
-| Item | Proposal (basis) |
+| Item | What it looks like in practice (basis) |
 |---|---|
-| Initial delivery | 3 scenarios + failure-log document + evidence ≈ half a day to a day (building and measuring this MVP took one day) |
-| Maintenance | structure changes are fixed in the scenario, not the code; the seven-class failure report names the cause; one rehearsal report per month |
-| Additional scenario | about half a day: one `recipes/*.json` plus one verification run |
-| Handover material | this README, `docs/납품_운영안내.md`, a sample run report, screen evidence |
+| Initial setup | 3 scenarios + failure-log document + evidence ≈ half a day to a day (building and measuring this MVP took one day) |
+| Ongoing operation | structure changes are fixed in the scenario, not the code; the seven-class failure report names the cause; one rehearsal report per month |
+| Adding a scenario | about half a day: one `recipes/*.json` plus one verification run |
+| Operator documentation | this README, `docs/운영안내.md`, a sample run report, screen evidence |
 
 ## 11. Layout
 
@@ -294,7 +294,7 @@ aiget-webops-mcp/
 ├── scripts/           e2e_run.py · bench_reuse.py · mutation_test.py · make_report.py · dev_server_and_run.sh
 ├── tests/             85 pytest cases (parser, guard, extraction, runner, session, retry, reuse, doctor verdicts, stdout pollution)
 ├── runs/              run artifacts (result.json · report.md · evidence/)
-├── docs/              measurement report · delivery operations guide
+├── docs/              measurement report · operations guide
 ├── LICENSE · NOTICE · THIRD_PARTY.md
 ```
 

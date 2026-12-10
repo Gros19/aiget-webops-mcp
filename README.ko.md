@@ -163,7 +163,7 @@ python3 -m webops run recipes/admin_order_lookup.json \
 # 폴더 전체
 python3 -m webops run-all recipes/negative --base-url http://127.0.0.1:8811 --out runs/neg
 
-# 변수 덮어쓰기(고객사 값 주입)
+# 변수 덮어쓰기(환경별 값 주입)
 python3 -m webops run recipes/admin_order_lookup.json --base-url https://admin.customer.example \
     --var order_id=20261201 --var status=결제완료
 
@@ -256,14 +256,14 @@ runs/<이름>/
 
 `report.md` 예: `runs/e2e_20261201-121020/admin_order_lookup/report.md`
 
-## 7. 안전장치 (납품 기본값)
+## 7. 안전장치 (제품 기본값)
 
 | 장치 | 기본값 | 왜 |
 |---|---|---|
 | 호스트 허용목록 `allow_hosts` | 시나리오 필수 | 목록에 없는 호스트로 이동·리다이렉트되면 즉시 중단(`policy_blocked`) |
 | 서버측 URL 패턴 | base URL 호스트만 `--allowedUrlPattern` | 페이지 스크립트의 요청까지 브라우저가 차단(리다이렉트 우회 방지) |
 | 파괴적 동작 | **차단** | `삭제·결제·송금·발주·전송·탈퇴·해지…` 이름이 든 요소 클릭은 `confirmed:true` + `--allow-destructive` 둘 다 있을 때만 |
-| 격리 프로필 | `--isolated` | 고객 소유 프로필을 건드리지 않고, 종료 시 흔적 삭제 |
+| 격리 프로필 | `--isolated` | 로컬 프로필을 건드리지 않고, 종료 시 흔적 삭제 |
 | 텔레메트리 | `--no-usage-statistics` `--no-performance-crux` | 외부 전송 차단 |
 | 증빙 무결성 | SHA-256 | "그때 그 화면"이었다는 것을 파일 해시로 남김 |
 
@@ -280,25 +280,25 @@ runs/<이름>/
 | `session_*` | 세션 준비·주입 실패 | `session_in_repo`(저장소 안 파일 거부) · `session_injection_failed`(쿠키가 자리잡지 않음) |
 | `stdout_pollution` | 서버가 stdout 에 JSON-RPC 아닌 줄을 씀 | 기동 직후 `banner` 1줄만 섞여도 핸드셰이크 전에 중단(종료 코드 4). `--tolerate-stdout-noise` 로 통과시키면 결과에 줄 수가 남는다 |
 
-이 분류가 **유지보수 계약의 근거**입니다. "안 됩니다"가 아니라 "구조 변경인지, 세션인지, 대기인지"를 바로 말할 수 있습니다.
+이 분류가 **유지보수 대응의 근거**입니다. "안 됩니다"가 아니라 "구조 변경인지, 세션인지, 대기인지"를 바로 말할 수 있습니다.
 
 ## 9. 한계 (되는 것과 안 되는 것)
 
 - **HttpOnly 세션 쿠키는 쿠키 파일로 넣을 수 없습니다.** 페이지 JS(`document.cookie`)로는 HttpOnly 속성 쿠키를 설정할 수 없기 때문입니다. 그래서 쿠키 파일 방식은 넣지 못한 쿠키를 `skipped: http_only` 로 남기고, 세션의 핵심이 HttpOnly 라면 **프로필 방식**(`--session-profile`)을 씁니다. 프로필은 로그인 1회가 선행되어야 하고, 세션이 만료되면 다시 로그인해야 합니다.
-- **캡차·2차 인증·봇 차단**은 대상이 아닙니다. 자동화를 금지하는 사이트 약관은 고객이 확인해야 합니다.
+- **캡차·2차 인증·봇 차단**은 대상이 아닙니다. 자동화를 금지하는 사이트 약관은 운영자가 확인해야 합니다.
 - **SPA 전환 애니메이션**에서 클릭 직후 요소가 사라지면 `element_not_found` 가 날 수 있습니다. 이 분류는 "다시 돌려도 같은 결과"라 기본적으로 재시도하지 않습니다(구조·라벨을 고쳐야 합니다).
 - 헤드리스 렌더링은 실제 화면과 미세하게 다를 수 있습니다(폰트·스크롤).
-- 접근성 이름이 없는 버튼(아이콘만)은 지목할 수 없습니다 → 고객 페이지에 `aria-label` 을 붙이는 것이 가장 싼 해결책입니다.
+- 접근성 이름이 없는 버튼(아이콘만)은 지목할 수 없습니다 → 대상 페이지에 `aria-label` 을 붙이는 것이 가장 싼 해결책입니다.
 - 시나리오 1회마다 서버 기동 **약 1초**의 고정비가 있습니다. `run-all --reuse-server` 로 프로세스 1개를 재사용하면 두 번째 시나리오부터 0ms 가 됩니다(실측: 시나리오 1건당 약 1.0초).
 
-## 10. 납품·유지보수에 어떻게 쓰나
+## 10. 운영·유지보수에 어떻게 쓰나
 
-| 항목 | 제안 (근거) |
+| 항목 | 실제 모습 (근거) |
 |---|---|
-| 초기 납품 | 시나리오 3종 + 실패 로그 문서 + 증빙 = 반나절~1일 (이 MVP 제작·실측이 1일) |
-| 유지보수 월 15만 | ① 구조 변경 시 시나리오만 고치면 됨(코드 수정 없음) ② 실패 7분류로 원인 통보 ③ 월 1회 리허설 실행 리포트 |
-| 추가 시나리오 | 1건당 반나절. `recipes/*.json` 1개 + 검증 1회 |
-| 고객 인수인계물 | 이 README · `docs/납품_운영안내.md` · 실행 리포트 샘플 · 화면 증빙 |
+| 초기 설정 | 시나리오 3종 + 실패 로그 문서 + 증빙 = 반나절~1일 (이 MVP 제작·실측이 1일) |
+| 계속 운영 | ① 구조 변경 시 시나리오만 고치면 됨(코드 수정 없음) ② 실패 7분류로 원인 통보 ③ 월 1회 리허설 실행 리포트 |
+| 시나리오 추가 | 1건당 반나절. `recipes/*.json` 1개 + 검증 1회 |
+| 운영 문서 | 이 README · `docs/운영안내.md` · 실행 리포트 샘플 · 화면 증빙 |
 
 ## 11. 폴더 구조
 
@@ -310,7 +310,7 @@ aiget-webops-mcp/
 ├── scripts/           e2e_run.py · bench_reuse.py · mutation_test.py · make_report.py · dev_server_and_run.sh
 ├── tests/             pytest 85건 (파서·가드·추출·러너·세션·재시도·재사용·doctor 판정·stdout 오염)
 ├── runs/              실행 산출물 (result.json · report.md · evidence/)
-├── docs/              실측 리포트 · 납품 운영 안내
+├── docs/              실측 리포트 · 운영 안내
 ├── LICENSE · NOTICE · THIRD_PARTY.md
 ```
 
